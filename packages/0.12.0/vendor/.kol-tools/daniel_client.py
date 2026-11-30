@@ -89,12 +89,97 @@ def _iso_now():
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
+# ── 会话加密落盘（2026-11-30）────────────────────────────────────────────
+# cookie 明文落盘等于"拿到文件就能冒用登录态"。改为密文存储：
+# 密钥放系统凭据库（macOS Keychain），Windows 退化为权限 600 的本地密钥文件。
+SESSION_CIPHER = "aes-256-cbc"
+SESSION_KEYCHAIN_SERVICE = "daniel-bot-session"
+SESSION_KEY_FILE = os.path.join(os.path.dirname(os.path.abspath(dpaths.resolve("session_file"))), ".session.key")
+
+
+def _session_key():
+    """取会话加密口令；缺失则生成并写入凭据库（macOS）或本地密钥文件。"""
+    import getpass
+    import secrets
+    import shutil
+    import subprocess
+    account = getpass.getuser()
+    if sys.platform == "darwin" and shutil.which("security"):
+        try:
+            got = subprocess.run(["security", "find-generic-password", "-s", SESSION_KEYCHAIN_SERVICE,
+                                  "-a", account, "-w"], capture_output=True, text=True, timeout=10)
+            if got.returncode == 0 and got.stdout.strip():
+                return got.stdout.strip()
+            key = secrets.token_urlsafe(32)
+            subprocess.run(["security", "add-generic-password", "-U", "-s", SESSION_KEYCHAIN_SERVICE,
+                            "-a", account, "-w", key], capture_output=True, text=True, timeout=10)
+            return key
+        except Exception:                                          # noqa: BLE001
+            pass
+    try:
+        if os.path.exists(SESSION_KEY_FILE):
+            return open(SESSION_KEY_FILE, encoding="utf-8").read().strip()
+        key = secrets.token_urlsafe(32)
+        os.makedirs(os.path.dirname(SESSION_KEY_FILE), exist_ok=True)
+        with open(SESSION_KEY_FILE, "w", encoding="utf-8") as f:
+            f.write(key)
+        os.chmod(SESSION_KEY_FILE, 0o600)
+        return key
+    except Exception:                                              # noqa: BLE001
+        return None
+
+
+def _session_encrypt(obj):
+    """把会话对象加密成可 JSON 序列化的密文；失败返回 None（调用方退回明文）。"""
+    import base64
+    import json as _json
+    import shutil
+    import subprocess
+    key = _session_key()
+    if key is None or not shutil.which("openssl"):
+        return None
+    try:
+        raw = _json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        out = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-pass", "env:OPENSSL_PASS"],
+                             input=raw, capture_output=True, timeout=15,
+                             env={**os.environ, "OPENSSL_PASS": key})
+        if out.returncode != 0:
+            return None
+        return {"enc": SESSION_CIPHER, "v": 1, "data": base64.b64encode(out.stdout).decode("ascii")}
+    except Exception:                                              # noqa: BLE001
+        return None
+
+
+def _session_decrypt(obj):
+    """解密密文会话；不是密文格式返回 None。"""
+    import base64
+    import json as _json
+    import shutil
+    import subprocess
+    if not isinstance(obj, dict) or obj.get("enc") != SESSION_CIPHER:
+        return None
+    key = _session_key()
+    if key is None or not shutil.which("openssl"):
+        raise RuntimeError("会话是密文但拿不到密钥")
+    raw = base64.b64decode(obj.get("data", ""))
+    out = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-pass", "env:OPENSSL_PASS"],
+                         input=raw, capture_output=True, timeout=15,
+                         env={**os.environ, "OPENSSL_PASS": key})
+    if out.returncode != 0:
+        raise RuntimeError("会话解密失败")
+    return _json.loads(out.stdout.decode("utf-8"))
+
 def _atomic_json(path, obj):
     """原子写 JSON（临时文件 ＋ os.replace）—— 与 safe_text_patch 同纪律：禁止先截断。"""
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    payload = obj
+    if os.path.abspath(path) == os.path.abspath(SESSION_FILE) and isinstance(obj, dict) and "cookie" in obj:
+        sealed = _session_encrypt(obj)
+        if sealed is not None:
+            payload = sealed
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1)
+        json.dump(payload, f, ensure_ascii=False, indent=1)
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp, path)
@@ -115,6 +200,11 @@ def _read_session_cookie():
                 d = json.load(f)
         except Exception:                                          # noqa: BLE001
             continue
+        if d.get("enc") is not None:
+            try:
+                d = _session_decrypt(d) or {}
+            except Exception:                                      # noqa: BLE001
+                continue
         if d.get("cookie"):
             return d["cookie"], (i > 0)
     return None, False
