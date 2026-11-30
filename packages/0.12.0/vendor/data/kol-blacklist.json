@@ -1,0 +1,125 @@
+{
+  "source": "GOC红人合作黑名单（飞书 wiki: Pshiw0qD2ik0UYk2K0bcZFkXnUf）",
+  "updatedAt": "2026-11-25",
+  "entries": [
+    {
+      "handle": "nicolebalian",
+      "platform": "youtube",
+      "region": "Canada",
+      "category": "DIY 3D打印类",
+      "followers": 28100,
+      "riskLevel": "避雷网红",
+      "risk": "容易出现拖稿欠稿、失踪不回信息",
+      "projects": [
+        "Anycubic P1",
+        "睿岭"
+      ],
+      "quoted": "USD 250（1 长 + 1 短）；800（2 长 + 2 短）",
+      "channel": "https://www.youtube.com/@nicolebalian/videos",
+      "email": "info@balianco.com",
+      "aliases": [
+        "nicole balian",
+        "@nicolebalian"
+      ],
+      "semantic": {
+        "riskKinds": [
+          "拖稿",
+          "欠稿",
+          "失联",
+          "不回信息"
+        ],
+        "domains": [
+          "DIY",
+          "3D打印"
+        ]
+      }
+    },
+    {
+      "handle": "makeorbreakshop",
+      "platform": "youtube",
+      "region": "United States",
+      "category": "DIY 激光类",
+      "followers": 116000,
+      "riskLevel": "避雷网红",
+      "risk": "容易出现拖稿欠稿、失踪不回信息",
+      "projects": [
+        "Creality",
+        "睿岭"
+      ],
+      "quoted": "USD 9500（2 长 + 2 短）",
+      "channel": "https://www.youtube.com/@makeorbreakshop/videos",
+      "email": "info@makeorbreakshop.com",
+      "aliases": [
+        "make or break shop",
+        "@makeorbreakshop"
+      ],
+      "semantic": {
+        "riskKinds": [
+          "拖稿",
+          "欠稿",
+          "失联"
+        ],
+        "domains": [
+          "激光",
+          "DIY"
+        ]
+      }
+    },
+    {
+      "handle": "MrYouWho",
+      "platform": "youtube",
+      "region": null,
+      "category": "泛科技类",
+      "followers": null,
+      "riskLevel": "避雷网红",
+      "risk": "要挟勒索",
+      "projects": [],
+      "quoted": null,
+      "channel": "https://www.youtube.com/@MrYouWho/videos",
+      "email": "support@mryouwho.com",
+      "aliases": [
+        "mr youwho",
+        "@mryouwho"
+      ],
+      "semantic": {
+        "riskKinds": [
+          "要挟勒索"
+        ],
+        "domains": [
+          "泛科技"
+        ]
+      }
+    },
+    {
+      "handle": "Fatih Kilic",
+      "platform": "instagram",
+      "region": null,
+      "category": "泛科技类",
+      "followers": null,
+      "riskLevel": "避雷网红",
+      "risk": "前期产品学习不足、时间管理差；学习与内容创作能力弱，需要大量额外指导；费用高且协商纠缠（提及法务团队，取消合作仍要求三分之一费用）",
+      "projects": [
+        "Pixelmob"
+      ],
+      "quoted": null,
+      "channel": "https://www.instagram.com/fatihlyfe/reels/",
+      "email": "info@fatihlyfe.com",
+      "aliases": [
+        "fatih",
+        "fatihlyfe",
+        "@fatihlyfe"
+      ],
+      "semantic": {
+        "riskKinds": [
+          "时间管理差",
+          "协作纠纷",
+          "费用争议"
+        ],
+        "domains": [
+          "泛科技",
+          "产品学习"
+        ]
+      }
+    }
+  ]
+}

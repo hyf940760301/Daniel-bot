@@ -1,0 +1,15 @@
+{
+ "skill": "kol-screening",
+ "corpus_version": "0.9.207",
+ "source": "docs/marketing/skills/kol-intelligence.md",
+ "source_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+ "source_lines": 7524,
+ "slices": [
+  {
+   "file": "references/20-due-diligence.md",
+   "start": 1455,
+   "end": 1493,
+   "title": "§3 阶段 2 · 深度背调与造假检测"
+  }
+ ]
+}

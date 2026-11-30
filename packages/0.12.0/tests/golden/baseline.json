@@ -1,0 +1,4643 @@
+{
+  "schemaVersion": 1,
+  "registeredCount": 30,
+  "toolMeta": {
+    "daniel_status": {
+      "params": []
+    },
+    "daniel_login": {
+      "params": [
+        {
+          "n": "session_file",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "session_value",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_brands_list": {
+      "params": [
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "workspace",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_brand_view": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_brand_count": {
+      "params": [
+        {
+          "n": "workspace",
+          "t": "number",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_skills_list": {
+      "params": []
+    },
+    "daniel_skills_read": {
+      "params": [
+        {
+          "n": "section",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "skill",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_run": {
+      "params": [
+        {
+          "n": "argv",
+          "t": "array",
+          "req": true,
+          "items": "string"
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "user_approved_refresh",
+          "t": "boolean",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "口径",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_seo_sov": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "country",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "export",
+          "t": "boolean",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "week",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_kol_profile": {
+      "params": [
+        {
+          "n": "handle",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "videos",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_kol_screen": {
+      "params": [
+        {
+          "n": "handles",
+          "t": "array",
+          "req": false,
+          "items": "string"
+        },
+        {
+          "n": "pool",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "rules",
+          "t": "object",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_insight_chart": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "country",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "days",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "jobId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "kind",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "week",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "口径",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_action_center": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "statuses",
+          "t": "array",
+          "req": false,
+          "items": "string"
+        },
+        {
+          "n": "口径",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_insight_status": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "taskId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "口径",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_roster_search": {
+      "params": [
+        {
+          "n": "category",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "country",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "max_subscribers",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "min_subscribers",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "page",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "query",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_deep_research": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "country",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "max_subscribers",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "min_subscribers",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "query",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "targetCount",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_deep_research_commit": {
+      "params": [
+        {
+          "n": "planId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_open_research": {
+      "params": [
+        {
+          "n": "brand",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "country",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "minSubscribers",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "targetCount",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "topic",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_open_research_commit": {
+      "params": [
+        {
+          "n": "planId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_research_status": {
+      "params": [
+        {
+          "n": "jobId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "sortBy",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_research_results": {
+      "params": [
+        {
+          "n": "jobId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "sortBy",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_pool": {
+      "params": [
+        {
+          "n": "action",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "brand",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "jobId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "limit",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "offset",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "planId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "sortBy",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_batch": {
+      "params": [
+        {
+          "n": "calls",
+          "t": "array",
+          "req": true,
+          "items": "array"
+        }
+      ]
+    },
+    "daniel_clarify": {
+      "params": [
+        {
+          "n": "need",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "topic",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_screen_ask": {
+      "params": [
+        {
+          "n": "need",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "reply",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "round",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "daniel_write_plan": {
+      "params": [
+        {
+          "n": "argv",
+          "t": "array",
+          "req": true,
+          "items": "string"
+        }
+      ]
+    },
+    "daniel_write_commit": {
+      "params": [
+        {
+          "n": "delete_token",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "plan_id",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "kol_guide": {
+      "params": [
+        {
+          "n": "brandId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "from",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "have",
+          "t": "array",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "includeSop",
+          "t": "boolean",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "question",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "stage",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "taskId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "to",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "workspace",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "kol_progress": {
+      "params": [
+        {
+          "n": "brandId",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "nodeId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "status",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "taskId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
+    "kol_calc": {
+      "params": [
+        {
+          "n": "authDays",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "authFee",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "avgViews",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "budget",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "count",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "longCount",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "platform",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "q4",
+          "t": "boolean",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "quote",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "shortAvgViews",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "shortCount",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "successRate",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "weeklyTarget",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
+    }
+  },
+  "cases": {
+    "status_default": {
+      "tool": "daniel_status",
+      "args": {},
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "已登录": {
+                "t": "boolean"
+              },
+              "状态说明": {
+                "t": "string"
+              },
+              "角色": {
+                "t": "string"
+              },
+              "账号": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "6819414752ba9fe50be48d0c0bf18efdb590e0e0788940a392f39fc067ad258d"
+    },
+    "login_no_args": {
+      "tool": "daniel_login",
+      "args": {},
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "d349f70d9cdefabb5d1470c7484770b151f18ec7a6484519e08467aecf07b2bf"
+    },
+    "login_file_not_found": {
+      "tool": "daniel_login",
+      "args": {
+        "session_file": "__golden__/no-such-session.txt"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "session_file_not_found"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "9b76b4d98fdc33fa36186709760b9f4a165bffca8950e51aa0d33b63129eb602"
+    },
+    "skills_list": {
+      "tool": "daniel_skills_list",
+      "args": {},
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "切片总数": {
+                "t": "number"
+              },
+              "完整性": {
+                "t": "string"
+              },
+              "能力域": {
+                "t": "array",
+                "len": 8,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "主题": {
+                      "t": "string"
+                    },
+                    "切片数": {
+                      "t": "number"
+                    },
+                    "名称": {
+                      "t": "string"
+                    },
+                    "摘要": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "能力域数": {
+                "t": "number"
+              },
+              "语料版本": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "be1971d4e179ea573bbcc4e1bf64b3ac4f21675968b794c32a2ee488a7d0523e"
+    },
+    "skills_read_index": {
+      "tool": "daniel_skills_read",
+      "args": {
+        "skill": "kol-screening"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "切片清单": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "切片号": {
+                      "t": "number"
+                    },
+                    "字节数": {
+                      "t": "number"
+                    },
+                    "存在": {
+                      "t": "boolean"
+                    },
+                    "文件": {
+                      "t": "string"
+                    },
+                    "源节标题": {
+                      "t": "string"
+                    },
+                    "源行区间": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "完整性": {
+                "t": "string"
+              },
+              "能力": {
+                "t": "string"
+              },
+              "能力域": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "a158d05c2834c412d183c9bd11f91c1842885d27cdbf467981db5517392bab02"
+    },
+    "skills_read_section": {
+      "tool": "daniel_skills_read",
+      "args": {
+        "skill": "kol-screening",
+        "section": 1
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "切片号": {
+                "t": "number"
+              },
+              "完整性": {
+                "t": "string"
+              },
+              "是否还有更多": {
+                "t": "boolean"
+              },
+              "本次字节": {
+                "t": "number"
+              },
+              "正文": {
+                "t": "string"
+              },
+              "章节": {
+                "t": "string"
+              },
+              "能力": {
+                "t": "string"
+              },
+              "能力域": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "d63a79fb04a6b3283dd7329ed2ec5b2b0093c14e6eecf7e487a723171f9deed2"
+    },
+    "run_empty": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": []
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "4df6eeec39bb979afeec3d61e8c3c186f31a4fec5b52f63a5f50ddf96cdee0d5"
+    },
+    "run_refresh_needs_consent": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "brands",
+          "list",
+          "--refresh"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "refresh_needs_user_consent"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "748a827662d3f484f90c9a01fa18efb4d24450c42fcbf921e7e07cef2d7a5b58"
+    },
+    "run_skills_list": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "skills",
+          "list"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "limit": {
+                "t": "number"
+              },
+              "offset": {
+                "t": "number"
+              },
+              "分页": {
+                "t": "object",
+                "props": {
+                  "limit": {
+                    "t": "number"
+                  },
+                  "offset": {
+                    "t": "number"
+                  },
+                  "总行数": {
+                    "t": "number"
+                  },
+                  "本页行数": {
+                    "t": "number"
+                  },
+                  "还有更多": {
+                    "t": "boolean"
+                  }
+                }
+              },
+              "分页说明": {
+                "t": "string"
+              },
+              "列表分页": {
+                "t": "object",
+                "props": {
+                  "版本集合": {
+                    "t": "object",
+                    "props": {
+                      "limit": {
+                        "t": "number"
+                      },
+                      "offset": {
+                        "t": "number"
+                      },
+                      "分页说明": {
+                        "t": "string"
+                      },
+                      "列表字段": {
+                        "t": "string"
+                      },
+                      "已截断": {
+                        "t": "string"
+                      },
+                      "已返回": {
+                        "t": "number"
+                      },
+                      "总数": {
+                        "t": "number"
+                      },
+                      "总条数": {
+                        "t": "number"
+                      },
+                      "总行数": {
+                        "t": "number"
+                      },
+                      "本页条数": {
+                        "t": "number"
+                      },
+                      "本页行数": {
+                        "t": "number"
+                      },
+                      "还有更多": {
+                        "t": "boolean"
+                      }
+                    }
+                  },
+                  "能力域": {
+                    "t": "object",
+                    "props": {
+                      "limit": {
+                        "t": "number"
+                      },
+                      "offset": {
+                        "t": "number"
+                      },
+                      "分页说明": {
+                        "t": "string"
+                      },
+                      "列表字段": {
+                        "t": "string"
+                      },
+                      "已截断": {
+                        "t": "string"
+                      },
+                      "已返回": {
+                        "t": "number"
+                      },
+                      "总数": {
+                        "t": "number"
+                      },
+                      "总条数": {
+                        "t": "number"
+                      },
+                      "总行数": {
+                        "t": "number"
+                      },
+                      "本页条数": {
+                        "t": "number"
+                      },
+                      "本页行数": {
+                        "t": "number"
+                      },
+                      "还有更多": {
+                        "t": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "完整性": {
+                "t": "string"
+              },
+              "定位方式": {
+                "t": "string"
+              },
+              "已截断": {
+                "t": "string"
+              },
+              "已返回": {
+                "t": "number"
+              },
+              "总数": {
+                "t": "number"
+              },
+              "总条数": {
+                "t": "number"
+              },
+              "总行数": {
+                "t": "number"
+              },
+              "总量": {
+                "t": "object",
+                "props": {
+                  "切片数": {
+                    "t": "number"
+                  },
+                  "字节数": {
+                    "t": "number"
+                  },
+                  "文件数": {
+                    "t": "number"
+                  }
+                }
+              },
+              "本页条数": {
+                "t": "number"
+              },
+              "本页行数": {
+                "t": "number"
+              },
+              "源文件": {
+                "t": "string"
+              },
+              "源文件sha256": {
+                "t": "string"
+              },
+              "源文件行数": {
+                "t": "number"
+              },
+              "版本集合": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "能力域": {
+                "t": "array",
+                "len": 8,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "SKILL.md字节数": {
+                      "t": "number"
+                    },
+                    "切片": {
+                      "t": "array",
+                      "len": 13,
+                      "item": {
+                        "t": "object",
+                        "props": {
+                          "切片号": {
+                            "t": "number"
+                          },
+                          "字节数": {
+                            "t": "number"
+                          },
+                          "存在": {
+                            "t": "boolean"
+                          },
+                          "文件": {
+                            "t": "string"
+                          },
+                          "源节标题": {
+                            "t": "string"
+                          },
+                          "源行区间": {
+                            "t": "string"
+                          }
+                        }
+                      }
+                    },
+                    "切片数": {
+                      "t": "number"
+                    },
+                    "前置条件": {
+                      "t": "string"
+                    },
+                    "名称": {
+                      "t": "string"
+                    },
+                    "域": {
+                      "t": "string"
+                    },
+                    "字节数": {
+                      "t": "number"
+                    },
+                    "完整性": {
+                      "t": "string"
+                    },
+                    "实测整束sha256": {
+                      "t": "string"
+                    },
+                    "实测文件数": {
+                      "t": "number"
+                    },
+                    "摘要": {
+                      "t": "string"
+                    },
+                    "整束sha256": {
+                      "t": "string"
+                    },
+                    "文件数": {
+                      "t": "number"
+                    },
+                    "文件清单": {
+                      "t": "array",
+                      "len": 15,
+                      "item": {
+                        "t": "object",
+                        "props": {
+                          "sha256": {
+                            "t": "string"
+                          },
+                          "字节数": {
+                            "t": "number"
+                          },
+                          "文件": {
+                            "t": "string"
+                          }
+                        }
+                      }
+                    },
+                    "源文件": {
+                      "t": "string"
+                    },
+                    "源文件sha256": {
+                      "t": "string"
+                    },
+                    "源文件行数": {
+                      "t": "number"
+                    },
+                    "版本": {
+                      "t": "string"
+                    },
+                    "能力域": {
+                      "t": "string"
+                    },
+                    "读法": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "能力域数": {
+                "t": "number"
+              },
+              "语料根": {
+                "t": "string"
+              },
+              "语料版本": {
+                "t": "string"
+              },
+              "读法": {
+                "t": "string"
+              },
+              "还有更多": {
+                "t": "boolean"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "分页说明": {
+            "t": "string"
+          },
+          "回答纪律": {
+            "t": "string"
+          },
+          "已截断": {
+            "t": "string"
+          },
+          "已返回": {
+            "t": "number"
+          },
+          "总数": {
+            "t": "number"
+          },
+          "总行数": {
+            "t": "number"
+          },
+          "本页行数": {
+            "t": "number"
+          },
+          "还有更多": {
+            "t": "boolean"
+          }
+        }
+      },
+      "sha256": "d76f68bec2428e9438d5d61023afdf2c0a6cb4255e2a9d6dea1449a8d0e3595c"
+    },
+    "run_auth_status": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "auth",
+          "status"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "authenticated": {
+                "t": "boolean"
+              },
+              "exitCode": {
+                "t": "number",
+                "v": 0
+              },
+              "local": {
+                "t": "object",
+                "props": {
+                  "会话来自旧位置": {
+                    "t": "boolean"
+                  },
+                  "会话落盘在 DANIEL_HOME 之内": {
+                    "t": "boolean"
+                  },
+                  "本机会话文件": {
+                    "t": "string"
+                  },
+                  "本机有没有会话": {
+                    "t": "boolean"
+                  }
+                }
+              },
+              "next": {
+                "t": "string"
+              },
+              "reason": {
+                "t": "string"
+              },
+              "server": {
+                "t": "object",
+                "props": {
+                  "stage": {
+                    "t": "string"
+                  },
+                  "系统角色": {
+                    "t": "string"
+                  },
+                  "账号(掩码)": {
+                    "t": "string"
+                  },
+                  "账号状态": {
+                    "t": "string"
+                  }
+                }
+              },
+              "state": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "33e92b2b410ad38a6e12c115f0828f069f5d2e4e6203e1549d6b3e66ac16328a"
+    },
+    "batch_empty": {
+      "tool": "daniel_batch",
+      "args": {
+        "calls": []
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "462365deb9c768ac66fc1480bb8888e654030d77a34df0e4c2e4e9bb06df1ab4"
+    },
+    "batch_too_many": {
+      "tool": "daniel_batch",
+      "args": {
+        "calls": [
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ],
+          [
+            "skills",
+            "list"
+          ]
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "b0a1b5d9acaa38935d7a64583141b98a93609c7f780d499dd2687c36c2ffa38c"
+    },
+    "batch_skills_list": {
+      "tool": "daniel_batch",
+      "args": {
+        "calls": [
+          [
+            "skills",
+            "list"
+          ]
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "results": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "command": {
+                      "t": "string"
+                    },
+                    "data": {
+                      "t": "object",
+                      "props": {
+                        "limit": {
+                          "t": "number"
+                        },
+                        "offset": {
+                          "t": "number"
+                        },
+                        "分页": {
+                          "t": "object",
+                          "props": {
+                            "limit": {
+                              "t": "number"
+                            },
+                            "offset": {
+                              "t": "number"
+                            },
+                            "总行数": {
+                              "t": "number"
+                            },
+                            "本页行数": {
+                              "t": "number"
+                            },
+                            "还有更多": {
+                              "t": "boolean"
+                            }
+                          }
+                        },
+                        "分页说明": {
+                          "t": "string"
+                        },
+                        "列表分页": {
+                          "t": "object",
+                          "props": {
+                            "版本集合": {
+                              "t": "object",
+                              "props": {
+                                "limit": {
+                                  "t": "number"
+                                },
+                                "offset": {
+                                  "t": "number"
+                                },
+                                "分页说明": {
+                                  "t": "string"
+                                },
+                                "列表字段": {
+                                  "t": "string"
+                                },
+                                "已截断": {
+                                  "t": "string"
+                                },
+                                "已返回": {
+                                  "t": "number"
+                                },
+                                "总数": {
+                                  "t": "number"
+                                },
+                                "总条数": {
+                                  "t": "number"
+                                },
+                                "总行数": {
+                                  "t": "number"
+                                },
+                                "本页条数": {
+                                  "t": "number"
+                                },
+                                "本页行数": {
+                                  "t": "number"
+                                },
+                                "还有更多": {
+                                  "t": "boolean"
+                                }
+                              }
+                            },
+                            "能力域": {
+                              "t": "object",
+                              "props": {
+                                "limit": {
+                                  "t": "number"
+                                },
+                                "offset": {
+                                  "t": "number"
+                                },
+                                "分页说明": {
+                                  "t": "string"
+                                },
+                                "列表字段": {
+                                  "t": "string"
+                                },
+                                "已截断": {
+                                  "t": "string"
+                                },
+                                "已返回": {
+                                  "t": "number"
+                                },
+                                "总数": {
+                                  "t": "number"
+                                },
+                                "总条数": {
+                                  "t": "number"
+                                },
+                                "总行数": {
+                                  "t": "number"
+                                },
+                                "本页条数": {
+                                  "t": "number"
+                                },
+                                "本页行数": {
+                                  "t": "number"
+                                },
+                                "还有更多": {
+                                  "t": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "完整性": {
+                          "t": "string"
+                        },
+                        "已截断": {
+                          "t": "string"
+                        },
+                        "已返回": {
+                          "t": "number"
+                        },
+                        "总数": {
+                          "t": "number"
+                        },
+                        "总条数": {
+                          "t": "number"
+                        },
+                        "总行数": {
+                          "t": "number"
+                        },
+                        "总量": {
+                          "t": "object",
+                          "props": {
+                            "切片数": {
+                              "t": "number"
+                            },
+                            "字节数": {
+                              "t": "number"
+                            },
+                            "文件数": {
+                              "t": "number"
+                            }
+                          }
+                        },
+                        "本页条数": {
+                          "t": "number"
+                        },
+                        "本页行数": {
+                          "t": "number"
+                        },
+                        "版本集合": {
+                          "t": "array",
+                          "len": 1,
+                          "item": {
+                            "t": "string"
+                          }
+                        },
+                        "能力域": {
+                          "t": "array",
+                          "len": 8,
+                          "item": {
+                            "t": "object",
+                            "props": {
+                              "SKILL.md字节数": {
+                                "t": "number"
+                              },
+                              "切片": {
+                                "t": "array",
+                                "len": 13,
+                                "item": {
+                                  "t": "object",
+                                  "props": {
+                                    "切片号": {
+                                      "t": "number"
+                                    },
+                                    "字节数": {
+                                      "t": "number"
+                                    },
+                                    "存在": {
+                                      "t": "boolean"
+                                    },
+                                    "文件": {
+                                      "t": "string"
+                                    },
+                                    "源节标题": {
+                                      "t": "string"
+                                    },
+                                    "源行区间": {
+                                      "t": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "切片数": {
+                                "t": "number"
+                              },
+                              "前置条件": {
+                                "t": "string"
+                              },
+                              "名称": {
+                                "t": "string"
+                              },
+                              "域": {
+                                "t": "string"
+                              },
+                              "字节数": {
+                                "t": "number"
+                              },
+                              "完整性": {
+                                "t": "string"
+                              },
+                              "实测整束sha256": {
+                                "t": "string"
+                              },
+                              "实测文件数": {
+                                "t": "number"
+                              },
+                              "摘要": {
+                                "t": "string"
+                              },
+                              "整束sha256": {
+                                "t": "string"
+                              },
+                              "文件数": {
+                                "t": "number"
+                              },
+                              "文件清单": {
+                                "t": "array",
+                                "len": 15,
+                                "item": {
+                                  "t": "object",
+                                  "props": {
+                                    "sha256": {
+                                      "t": "string"
+                                    },
+                                    "字节数": {
+                                      "t": "number"
+                                    },
+                                    "文件": {
+                                      "t": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "版本": {
+                                "t": "string"
+                              },
+                              "能力域": {
+                                "t": "string"
+                              }
+                            }
+                          }
+                        },
+                        "能力域数": {
+                          "t": "number"
+                        },
+                        "语料版本": {
+                          "t": "string"
+                        },
+                        "还有更多": {
+                          "t": "boolean"
+                        }
+                      }
+                    },
+                    "exitCode": {
+                      "t": "number",
+                      "v": 0
+                    },
+                    "ok": {
+                      "t": "boolean",
+                      "v": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "3779da82c3a4eb62b0c4d11662ffa8db4dadf6f4fc46173b0b67eabd5ec70879"
+    },
+    "batch_auth_status": {
+      "tool": "daniel_batch",
+      "args": {
+        "calls": [
+          [
+            "auth",
+            "status"
+          ]
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "results": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "command": {
+                      "t": "string"
+                    },
+                    "data": {
+                      "t": "object",
+                      "props": {
+                        "authenticated": {
+                          "t": "boolean"
+                        },
+                        "exitCode": {
+                          "t": "number",
+                          "v": 0
+                        },
+                        "local": {
+                          "t": "object",
+                          "props": {
+                            "会话来自旧位置": {
+                              "t": "boolean"
+                            },
+                            "会话落盘在 DANIEL_HOME 之内": {
+                              "t": "boolean"
+                            },
+                            "本机会话文件": {
+                              "t": "string"
+                            },
+                            "本机有没有会话": {
+                              "t": "boolean"
+                            }
+                          }
+                        },
+                        "next": {
+                          "t": "string"
+                        },
+                        "reason": {
+                          "t": "string"
+                        },
+                        "server": {
+                          "t": "object",
+                          "props": {
+                            "stage": {
+                              "t": "string"
+                            },
+                            "系统角色": {
+                              "t": "string"
+                            },
+                            "账号(掩码)": {
+                              "t": "string"
+                            },
+                            "账号状态": {
+                              "t": "string"
+                            }
+                          }
+                        },
+                        "state": {
+                          "t": "string"
+                        }
+                      }
+                    },
+                    "exitCode": {
+                      "t": "number",
+                      "v": 0
+                    },
+                    "ok": {
+                      "t": "boolean",
+                      "v": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "f06dbacebaea5651fc61fc65c9e7771f68298cd3278da190a729946660ce74ba"
+    },
+    "batch_local_fail": {
+      "tool": "daniel_batch",
+      "args": {
+        "calls": [
+          [
+            "brands",
+            "show"
+          ]
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "results": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "command": {
+                      "t": "string"
+                    },
+                    "data": {
+                      "t": "string"
+                    },
+                    "error": {
+                      "t": "object",
+                      "props": {
+                        "kind": {
+                          "t": "string",
+                          "v": "usage"
+                        },
+                        "message": {
+                          "t": "string"
+                        }
+                      }
+                    },
+                    "exitCode": {
+                      "t": "number",
+                      "v": 2
+                    },
+                    "ok": {
+                      "t": "boolean",
+                      "v": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "32b1e5a02b61f4c3aea16b6c94402c1a66de4081b02db2b9e523af467b94eaf7"
+    },
+    "clarify_ambiguous": {
+      "tool": "daniel_clarify",
+      "args": {
+        "need": "帮我找一批测评红人"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "优先补": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "为什么先补": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "其余按默认口径执行": {
+                "t": "string"
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径类": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "影响": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "场景依据": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "缺项": {
+                "t": "array",
+                "len": 8,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不答的默认值": {
+                      "t": "string"
+                    },
+                    "为什么问": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "fe269d54c73e8462713165561a3a8094c9a5f6a40cfda5576de5a2848d631b44"
+    },
+    "clarify_explicit": {
+      "tool": "daniel_clarify",
+      "args": {
+        "need": "帮我找 US 市场 1 万到 10 万粉的 YouTube 长视频测评红人，要 20 位，交付 Excel 表格，本周五前给我，按近 30 天表现看，名单内排重，受众数据有则用无则标注缺失"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "优先补": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径类": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "影响": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "场景依据": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 9,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "结论": {
+                "t": "string"
+              },
+              "缺项": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "555e4a947a205888d08b5653463d1c95da0e2e5b1cb8c2402fe68784cb2de516"
+    },
+    "clarify_list_ops": {
+      "tool": "daniel_clarify",
+      "args": {
+        "need": "把两份名单合并一下",
+        "topic": "list_ops"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "优先补": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "为什么先补": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径类": {
+                "t": "array",
+                "len": 2,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "影响": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "场景依据": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "缺项": {
+                "t": "array",
+                "len": 7,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不答的默认值": {
+                      "t": "string"
+                    },
+                    "为什么问": {
+                      "t": "string"
+                    },
+                    "项名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "1bb8adcddefd3338fc180d97eeb85e561ff5e301f58841e1cb65679e656b639b"
+    },
+    "clarify_empty_need": {
+      "tool": "daniel_clarify",
+      "args": {
+        "need": "   "
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "2ad6c0286348f34615e084930ec4af29f472c270b818baae1cef96ddce3affbf"
+    },
+    "screen_ask_guide": {
+      "tool": "daniel_screen_ask",
+      "args": {
+        "need": "帮我找 20 个做智能眼镜测评的红人"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "模式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "c96d3a73df77f56b45b6764e54c03adce3b030e85321b810cab3f012c369bd12"
+    },
+    "screen_ask_confirm": {
+      "tool": "daniel_screen_ask",
+      "args": {
+        "need": "帮我找 20 个做智能眼镜测评的红人",
+        "reply": "美国、长视频均播 30 万、排除已合作",
+        "round": 1
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 4,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "未确认项": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "按默认": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "模式": {
+                "t": "string"
+              },
+              "结论": {
+                "t": "string"
+              },
+              "缺口": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "追问": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "47e188c791553ce04b4c44b325b91a8841b65724e0045573c7046677468f6e08"
+    },
+    "screen_ask_followup": {
+      "tool": "daniel_screen_ask",
+      "args": {
+        "need": "帮我找 20 个做智能眼镜测评的红人",
+        "reply": "找点做测评的",
+        "round": 1
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "其余按默认": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "按默认": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "模式": {
+                "t": "string"
+              },
+              "缺口": {
+                "t": "array",
+                "len": 4,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "权重": {
+                      "t": "string"
+                    },
+                    "示例": {
+                      "t": "string"
+                    },
+                    "组": {
+                      "t": "string"
+                    },
+                    "默认": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "轮次": {
+                "t": "number"
+              },
+              "追问": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    },
+                    "问": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "a01bbfb03e28e52b71e5b118b91a1010ed1d74698f98d309fe2e57bd7e7e6433"
+    },
+    "screen_ask_round_limit": {
+      "tool": "daniel_screen_ask",
+      "args": {
+        "need": "帮我找 20 个做智能眼镜测评的红人",
+        "reply": "美国",
+        "round": 2
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "口径": {
+                "t": "string"
+              },
+              "口径说明": {
+                "t": "string"
+              },
+              "场景": {
+                "t": "string"
+              },
+              "已识别项": {
+                "t": "array",
+                "len": 1,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "未确认项": {
+                "t": "array",
+                "len": 4,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "按默认": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "模式": {
+                "t": "string"
+              },
+              "结论": {
+                "t": "string"
+              },
+              "缺口": {
+                "t": "array",
+                "len": 4,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "权重": {
+                      "t": "string"
+                    },
+                    "示例": {
+                      "t": "string"
+                    },
+                    "组": {
+                      "t": "string"
+                    },
+                    "默认": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "追问": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "选择面": {
+                "t": "array",
+                "len": 5,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "不给就按": {
+                      "t": "string"
+                    },
+                    "举例": {
+                      "t": "string"
+                    },
+                    "方向": {
+                      "t": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "e5eed9576c22967b4d92b4b53dd4788cba59bea54161a2ecd08caae0f6add322"
+    },
+    "screen_ask_empty_need": {
+      "tool": "daniel_screen_ask",
+      "args": {
+        "need": "  "
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "79c7722d6d1b4baf8675d8e8e74fc2fa674f534f83bb6287a46c2e5172b0e735"
+    },
+    "write_plan_empty": {
+      "tool": "daniel_write_plan",
+      "args": {
+        "argv": []
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "281f17163f1ecdc3fef85328d0916b1829e6b2d1f086ce9e3af695163dc2f915"
+    },
+    "write_commit_unknown_plan": {
+      "tool": "daniel_write_commit",
+      "args": {
+        "plan_id": "__golden__-no-such-plan"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "unknown_plan"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "185b8318e8579cda540046a0e7e8d1d27d194ff0d71efe508247adadf53a9ff0"
+    },
+    "kol_screen_empty": {
+      "tool": "daniel_kol_screen",
+      "args": {
+        "handles": []
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "85b1335be6eb98a765eaedce7967ec4d2f9076b291ae4dc33b6d71470be17dd2"
+    },
+    "kol_screen_pool_missing": {
+      "tool": "daniel_kol_screen",
+      "args": {
+        "pool": "__golden__-no-such-pool"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "pool_empty"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "39de7469a3c4fa646f3d782f2326daeb3e61094de0d95a4ead3242f7d88e3e60"
+    },
+    "pool_read_missing": {
+      "tool": "daniel_pool",
+      "args": {
+        "action": "read",
+        "brand": "__golden__-no-such-pool"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "下一步": {
+                "t": "string"
+              },
+              "分页说明": {
+                "t": "string"
+              },
+              "动作": {
+                "t": "string"
+              },
+              "品牌": {
+                "t": "string"
+              },
+              "已截断": {
+                "t": "string"
+              },
+              "已返回": {
+                "t": "number"
+              },
+              "已追加任务": {
+                "t": "number"
+              },
+              "总数": {
+                "t": "number"
+              },
+              "总条数": {
+                "t": "number"
+              },
+              "总行数": {
+                "t": "number"
+              },
+              "排序方式": {
+                "t": "string"
+              },
+              "本轮新增": {
+                "t": "number"
+              },
+              "本页人数": {
+                "t": "number"
+              },
+              "本页条数": {
+                "t": "number"
+              },
+              "本页行数": {
+                "t": "number"
+              },
+              "每页条数": {
+                "t": "number"
+              },
+              "池子人数": {
+                "t": "number"
+              },
+              "结果": {
+                "t": "array",
+                "len": 0,
+                "item": {
+                  "t": "none"
+                }
+              },
+              "说明": {
+                "t": "string"
+              },
+              "起始位置": {
+                "t": "number"
+              },
+              "还有更多": {
+                "t": "boolean"
+              },
+              "重复跳过": {
+                "t": "number"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "a2372cccb1f9c38c554bf0eb9187d874a6928be73f2287dc0ef7792151868ec1"
+    },
+    "pool_append_no_job": {
+      "tool": "daniel_pool",
+      "args": {
+        "action": "append",
+        "brand": "__golden__-no-such-pool"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "d771fff0951e2f452018988a4ef12487937c4a27c06ef3afbbbc20b8b8c67fae"
+    },
+    "pool_dedupe_empty": {
+      "tool": "daniel_pool",
+      "args": {
+        "action": "dedupe",
+        "brand": "__golden__-no-such-pool"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "动作": {
+                "t": "string"
+              },
+              "品牌": {
+                "t": "string"
+              },
+              "池子人数": {
+                "t": "number"
+              },
+              "移除": {
+                "t": "number"
+              },
+              "说明": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "107b9036fa96a99d77af982401f4bfc65ab4e5102bc7143a9f7c99f520239f10"
+    },
+    "chart_sov_no_caliber": {
+      "tool": "daniel_insight_chart",
+      "args": {
+        "brand": "Halliday",
+        "kind": "sov"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "说明": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "aabd1a4a8c518b1752f7d358a53c11b476fa0e460275b15ebc3781e0766f2aa9"
+    },
+    "chart_seo_no_caliber": {
+      "tool": "daniel_insight_chart",
+      "args": {
+        "brand": "Halliday",
+        "kind": "seo_sov"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "说明": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "aabd1a4a8c518b1752f7d358a53c11b476fa0e460275b15ebc3781e0766f2aa9"
+    },
+    "chart_action_no_caliber": {
+      "tool": "daniel_insight_chart",
+      "args": {
+        "brand": "Halliday",
+        "kind": "action_center"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "说明": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "aabd1a4a8c518b1752f7d358a53c11b476fa0e460275b15ebc3781e0766f2aa9"
+    },
+    "chart_caliber_mismatch": {
+      "tool": "daniel_insight_chart",
+      "args": {
+        "brand": "Halliday",
+        "kind": "sov",
+        "口径": "action_center"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "9b71e60f1c4ae58b50dc93e1a9febefebdbd1eaaeed4b4ba4d4004c5825f8360"
+    },
+    "run_sov_no_caliber": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "sov",
+          "overview",
+          "--brand",
+          "3690002"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "命令（未执行）": {
+            "t": "string"
+          },
+          "回答纪律": {
+            "t": "string"
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "778104e6991645169122137f277487bfdb8d285fef086e000df7a72ce9e247fd"
+    },
+    "run_intel_no_caliber": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "intel",
+          "actions",
+          "--brand",
+          "3690002"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "命令（未执行）": {
+            "t": "string"
+          },
+          "回答纪律": {
+            "t": "string"
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "c4b5d8cd3a0f900f4e0d1abb0caf99f241d20e6e550f3e8dc348ccef6b8a292a"
+    },
+    "run_sov_caliber_mismatch": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "sov",
+          "overview",
+          "--brand",
+          "3690002"
+        ],
+        "口径": "seo_sov"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "77b985c9b35fbd4cb6c996bc0e45cdf62b59b2c56f29feeaf8d52990c7b1ddd7"
+    },
+    "action_no_caliber": {
+      "tool": "daniel_action_center",
+      "args": {
+        "brand": "Halliday"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "说明": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "7a1698ce1095266aec464d12381083eb94ce883d74e7035a4670a855ba06d785"
+    },
+    "action_caliber_mismatch": {
+      "tool": "daniel_action_center",
+      "args": {
+        "brand": "Halliday",
+        "口径": "exposure_sov"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "0ee3ff4f3364ca423e22737f22a9114d5ecad41a75041034259029e9d24ecf4f"
+    },
+    "insight_status_no_caliber": {
+      "tool": "daniel_insight_status",
+      "args": {
+        "brand": "Halliday"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "本次是否发包": {
+            "t": "string"
+          },
+          "说明": {
+            "t": "string"
+          },
+          "需要确认": {
+            "t": "object",
+            "props": {
+              "确认方式": {
+                "t": "string"
+              },
+              "说明": {
+                "t": "string"
+              },
+              "选项": {
+                "t": "array",
+                "len": 3,
+                "item": {
+                  "t": "object",
+                  "props": {
+                    "中文名": {
+                      "t": "string"
+                    },
+                    "中文说明": {
+                      "t": "string"
+                    },
+                    "代码": {
+                      "t": "string"
+                    },
+                    "命令名": {
+                      "t": "string"
+                    },
+                    "能回答": {
+                      "t": "array",
+                      "len": 2,
+                      "item": {
+                        "t": "string"
+                      }
+                    },
+                    "英文名": {
+                      "t": "string"
+                    }
+                  }
+                }
+              },
+              "问题": {
+                "t": "string"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "e2a72860c7f3fbfd24995c83556a73ea3a00f26747c360c171706e001b364656"
+    },
+    "insight_status_no_task": {
+      "tool": "daniel_insight_status",
+      "args": {
+        "brand": "Halliday",
+        "口径": "exposure_sov"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "下一步": {
+            "t": "string"
+          },
+          "字段清单": {
+            "t": "array",
+            "len": 13,
+            "item": {
+              "t": "object",
+              "props": {
+                "中文名": {
+                  "t": "string"
+                },
+                "引用写法": {
+                  "t": "string"
+                },
+                "系统字段": {
+                  "t": "string"
+                }
+              }
+            }
+          },
+          "本口径缺失": {
+            "t": "array",
+            "len": 5,
+            "item": {
+              "t": "object",
+              "props": {
+                "系统字段": {
+                  "t": "string"
+                },
+                "说明": {
+                  "t": "string"
+                },
+                "项": {
+                  "t": "string"
+                }
+              }
+            }
+          },
+          "本次口径": {
+            "t": "object",
+            "props": {
+              "中文名": {
+                "t": "string"
+              },
+              "中文名来源": {
+                "t": "string"
+              },
+              "代码": {
+                "t": "string"
+              },
+              "别名": {
+                "t": "array",
+                "len": 4,
+                "item": {
+                  "t": "string"
+                }
+              },
+              "命令名": {
+                "t": "string"
+              },
+              "系统字段": {
+                "t": "string"
+              },
+              "英文名": {
+                "t": "string"
+              }
+            }
+          },
+          "说明": {
+            "t": "string"
+          },
+          "阶段": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "0e4cb5aaa11f09104036206da5eb95b40e6c8c8b6da27132cf4f4cf7976ecc0b"
+    }
+  },
+  "skipped": {
+    "daniel_brands_list": {
+      "reason": "需网络/需登录",
+      "detail": "实测 25s 超时（依赖账号品牌索引与平台接口）"
+    },
+    "daniel_brand_view": {
+      "reason": "需网络/需登录",
+      "detail": "实测可用但依赖在线业务数据，值会随账号变化，不入基线"
+    },
+    "daniel_brand_count": {
+      "reason": "需网络/需登录",
+      "detail": "实时口径需常驻 worker 直连平台接口"
+    },
+    "daniel_kol_profile": {
+      "reason": "需网络/需登录",
+      "detail": "频道档案／受众／近 28 天表现均为在线数据"
+    },
+    "daniel_roster_search": {
+      "reason": "需网络/需登录",
+      "detail": "YouTube 官方库检索，需登录且属长任务接口"
+    }
+  },
+  "coverage": {
+    "called": 42,
+    "skipped": 5,
+    "tools": 30
+  },
+  "baselineUpdates": [
+    {
+      "at": "2026-11-18T03:58:09.028Z",
+      "tools": [
+        "kol_guide",
+        "daniel_brand_view",
+        "daniel_deep_research",
+        "daniel_clarify",
+        "daniel_screen_ask",
+        "daniel_brands_list",
+        "daniel_brand_count",
+        "daniel_open_research"
+      ],
+      "reason": "brand 改可选、kol_guide 增 workspace、clarify/screen_ask 增口径字段（2026-11-18 契约评审）",
+      "changedCases": [
+        "clarify_ambiguous",
+        "clarify_explicit",
+        "clarify_list_ops",
+        "screen_ask_guide",
+        "screen_ask_confirm",
+        "screen_ask_followup",
+        "screen_ask_round_limit"
+      ],
+      "signature": {
+        "registeredCount": [
+          23,
+          23
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-18T15:39:30.668Z",
+      "tools": [
+        "daniel_status",
+        "daniel_login",
+        "daniel_skills_list",
+        "daniel_skills_read",
+        "daniel_run",
+        "daniel_batch",
+        "daniel_clarify",
+        "daniel_screen_ask",
+        "daniel_write_plan",
+        "daniel_write_commit"
+      ],
+      "reason": "P0-1 回答纪律 545→45 字（只讲原则、删格式令）；结构未变，仅字节层随纪律文本变化",
+      "changedCases": [
+        "status_default",
+        "login_no_args",
+        "login_file_not_found",
+        "skills_list",
+        "skills_read_index",
+        "skills_read_section",
+        "run_empty",
+        "run_refresh_needs_consent",
+        "run_skills_list",
+        "run_auth_status",
+        "batch_empty",
+        "batch_too_many",
+        "batch_skills_list",
+        "batch_auth_status",
+        "batch_local_fail",
+        "clarify_ambiguous",
+        "clarify_explicit",
+        "clarify_list_ops",
+        "clarify_empty_need",
+        "screen_ask_guide",
+        "screen_ask_confirm",
+        "screen_ask_followup",
+        "screen_ask_round_limit",
+        "screen_ask_empty_need",
+        "write_plan_empty",
+        "write_commit_unknown_plan"
+      ]
+    },
+    {
+      "at": "2026-11-18T15:50:39.035Z",
+      "tools": [
+        "daniel_status",
+        "daniel_login",
+        "daniel_skills_list",
+        "daniel_skills_read",
+        "daniel_run",
+        "daniel_batch",
+        "daniel_clarify",
+        "daniel_screen_ask",
+        "daniel_write_plan",
+        "daniel_write_commit"
+      ],
+      "reason": "P0-1 回答纪律定稿 59 字：删掉「下一步：」标题行与「- 模块名：具体动作」，只保留「用列表写清 1–2 件具体的事」；结构未变，仅字节层随纪律文本变化",
+      "changedCases": [
+        "status_default",
+        "login_no_args",
+        "login_file_not_found",
+        "skills_list",
+        "skills_read_index",
+        "skills_read_section",
+        "run_empty",
+        "run_refresh_needs_consent",
+        "run_skills_list",
+        "run_auth_status",
+        "batch_empty",
+        "batch_too_many",
+        "batch_skills_list",
+        "batch_auth_status",
+        "batch_local_fail",
+        "clarify_ambiguous",
+        "clarify_explicit",
+        "clarify_list_ops",
+        "clarify_empty_need",
+        "screen_ask_guide",
+        "screen_ask_confirm",
+        "screen_ask_followup",
+        "screen_ask_round_limit",
+        "screen_ask_empty_need",
+        "write_plan_empty",
+        "write_commit_unknown_plan"
+      ]
+    },
+    {
+      "at": "2026-11-18T16:33:59.220Z",
+      "tools": [
+        "kol_calc"
+      ],
+      "reason": "kol_calc 增加套餐与授权可选参数（authFee/authDays/longCount/shortCount/shortAvgViews），向后兼容",
+      "changedCases": [],
+      "signature": {
+        "registeredCount": [
+          23,
+          23
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-19T03:17:17.499Z",
+      "tools": [
+        "daniel_research_status"
+      ],
+      "reason": "检索状态增加 offset/limit/sortBy 分页参数（向后兼容，默认行为不变）",
+      "changedCases": [],
+      "signature": {
+        "registeredCount": [
+          23,
+          23
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-19T03:46:42.192Z",
+      "tools": [
+        "daniel_insight_chart",
+        "daniel_research_results"
+      ],
+      "reason": "新增两个只读工具（图表规格/结果翻页）",
+      "changedCases": [],
+      "signature": {
+        "registeredCount": [
+          23,
+          25
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-19T04:43:46.700Z",
+      "tools": [
+        "daniel_kol_screen"
+      ],
+      "reason": "D6 新增只读工具 daniel_kol_screen（批量筛人）；新用例只覆盖不取数的用法闸分支（handles 为空）",
+      "changedCases": [
+        "kol_screen_empty"
+      ],
+      "signature": {
+        "registeredCount": [
+          25,
+          26
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-22T06:57:28.750Z",
+      "tools": [
+        "daniel_pool",
+        "daniel_kol_screen",
+        "daniel_deep_research",
+        "daniel_open_research",
+        "daniel_research_status",
+        "daniel_research_results"
+      ],
+      "reason": "2026-11-22 大池子检索：新增 daniel_pool（append/read/dedupe）、deep/open 新增 targetCount、kol_screen 支持 pool 吃池子；按 ADR-0002 重采签名",
+      "changedCases": [
+        "kol_screen_empty",
+        "kol_screen_pool_missing",
+        "pool_read_missing",
+        "pool_append_no_job",
+        "pool_dedupe_empty"
+      ],
+      "signature": {
+        "registeredCount": [
+          26,
+          27
+        ],
+        "acceptedNewTools": [
+          "daniel_pool"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-22T06:58:19.828Z",
+      "tools": [
+        "daniel_pool"
+      ],
+      "reason": "2026-11-22 修正：空池子只读时不写当前时间戳（否则每次读都不同，基线不可复跑）",
+      "changedCases": [
+        "pool_read_missing"
+      ]
+    },
+    {
+      "at": "2026-11-22T07:51:02.548Z",
+      "tools": [
+        "daniel_insight_chart",
+        "daniel_action_center",
+        "daniel_run"
+      ],
+      "reason": "P0 社媒洞察三口径：新增 daniel_action_center；insight_chart 增 口径/week 参数、kind 拆 seo_sov/exposure_sov/action_center；daniel_run 增 口径 确认闸（ADR-0002 重采）",
+      "changedCases": [
+        "chart_sov_no_caliber",
+        "chart_seo_no_caliber",
+        "chart_action_no_caliber",
+        "chart_caliber_mismatch",
+        "run_sov_no_caliber",
+        "run_intel_no_caliber",
+        "run_sov_caliber_mismatch",
+        "action_no_caliber",
+        "action_caliber_mismatch"
+      ],
+      "signature": {
+        "registeredCount": [
+          27,
+          28
+        ],
+        "acceptedNewTools": [
+          "daniel_action_center"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-22T08:02:36.980Z",
+      "tools": [
+        "daniel_insight_status"
+      ],
+      "reason": "P0 补充：新增只读进度工具 daniel_insight_status（排队/运行/完成/失败五档，失败不冒充成功），按 ADR-0002 纯追加重采",
+      "changedCases": [
+        "insight_status_no_caliber",
+        "insight_status_no_task"
+      ],
+      "signature": {
+        "registeredCount": [
+          28,
+          29
+        ],
+        "acceptedNewTools": [
+          "daniel_insight_status"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-22T09:46:53.701Z",
+      "tools": [
+        "daniel_run",
+        "daniel_batch",
+        "daniel_pool"
+      ],
+      "reason": "2026-11-22 静默截断修复：出口 scrub/renameAndScrub 删除 slice(0,30)，列表改为显式分页（总行数/本页行数/还有更多/下一页 offset/已截断）；daniel_run 新增可选 offset/limit 参数；daniel_pool 默认 50、上限 200",
+      "changedCases": [
+        "run_skills_list",
+        "batch_skills_list",
+        "pool_read_missing"
+      ],
+      "signature": {
+        "registeredCount": [
+          29,
+          29
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-22T09:52:17.524Z",
+      "tools": [
+        "daniel_brands_list"
+      ],
+      "reason": "2026-11-22 静默截断修复：daniel_brands_list 新增可选 offset，品牌清单显式分页（默认 50、上限 200；先取全量再切页，总数真实）",
+      "changedCases": [],
+      "signature": {
+        "registeredCount": [
+          29,
+          29
+        ],
+        "acceptedNewTools": []
+      }
+    },
+    {
+      "at": "2026-11-22T09:55:18.089Z",
+      "tools": [
+        "daniel_pool"
+      ],
+      "reason": "2026-11-22 静默截断修复补充：pool read 增加总条数/本页条数别名（与总行数/本页行数同值）",
+      "changedCases": [
+        "pool_read_missing"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:29:42.612Z",
+      "tools": [
+        "daniel_seo_sov"
+      ],
+      "reason": "新增 daniel_seo_sov（SEO 声量份额专用读取工具）：替代手工拼 sov seo-*，修复「SEO 读不到」误判",
+      "changedCases": [],
+      "signature": {
+        "registeredCount": [
+          29,
+          30
+        ],
+        "acceptedNewTools": [
+          "daniel_seo_sov"
+        ]
+      }
+    }
+  ]
+}

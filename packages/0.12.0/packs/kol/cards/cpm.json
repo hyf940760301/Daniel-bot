@@ -1,0 +1,51 @@
+{
+  "packId": "kol",
+  "cards": [
+    {
+      "id": "cpm.calc",
+      "title": "CPM 怎么算",
+      "rule": "报价 ÷ 近 10 条均播 × 1000；分母用均播，不用粉丝数",
+      "rules": [
+        "同一形式的视频才可相加：长视频配长视频、Shorts 配 Shorts",
+        "套餐里长短都有时，分别算再相加，不要用总播放算一个 CPM",
+        "同一行只给一个 CPM，混算会让判断失真"
+      ],
+      "source": "网红执行SOP"
+    },
+    {
+      "id": "cpm.benchmark",
+      "title": "CPM 基准放在哪",
+      "rule": "默认用 SOP 表：YouTube 100/120、Instagram 30/50、TikTok 30/50（常规/Q4，美元/千次播放）；本机文件只作覆盖",
+      "rules": [
+        "引用键：values.cpm.youtube / instagram / tiktok，各含 normal 与 q4",
+        "本机文件位置：~/.daniel-bot/kol-values.json，可用环境变量覆盖；只覆盖写了的平台与字段",
+        "本机文件不存在或读不了时，仍用 SOP 表给结论，不返回「没有基准」"
+      ],
+      "source": "网红执行SOP 186–201"
+    },
+    {
+      "id": "cpm.tier.low",
+      "title": "低于基准",
+      "rule": "在基准 1.1 倍以内：报价合理，可以谈",
+      "rules": ["先确认内容形式与交付物", "可争取加一条短视频或加一个平台"],
+      "valuesRef": "values.cpm.<platform>.normal",
+      "source": "网红执行SOP"
+    },
+    {
+      "id": "cpm.tier.normal",
+      "title": "略高于基准",
+      "rule": "基准 1.1–1.5 倍：报价偏高，可以争取权益",
+      "rules": ["要 Exclusive 或加短视频", "要求发布时间配合节点"],
+      "valuesRef": "values.cpm.<platform>.normal",
+      "source": "网红执行SOP"
+    },
+    {
+      "id": "cpm.tier.high",
+      "title": "明显高于基准",
+      "rule": "超过基准 1.5 倍：报价过高，先确认内容形式再谈",
+      "rules": ["先看对方历史带货数据", "谈不下来就换人，不硬压"],
+      "valuesRef": "values.cpm.<platform>.normal",
+      "source": "网红执行SOP"
+    }
+  ]
+}

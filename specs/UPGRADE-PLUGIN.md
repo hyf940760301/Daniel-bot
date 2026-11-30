@@ -128,7 +128,7 @@ node scripts/clean-install-check.mjs --tgz ../../releases/daniel-dsh-plugin-<版
 
 | 版本 | 文件数 | root hash |
 |---|---|---|
-| 0.11.0（B.4 措辞 · **当前** · 2026-11-09） | 218 | `8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98` |
+| 0.11.0（B.4 措辞 · **当前** · 2026-11-09） | 218 | `2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10` |
 | 0.11.0（P0 语义层落地 · 2026-11-09） | 218 | `268cec49c55d8f948cc78f5591852cf642678f8fbbd6b4649bbd8030825b056c` |
 | 0.11.0（deep 审计补齐） | 218 | `cca08a5a65578ee98d8aa2ec1944ab2c42d633a072da135d400c5ea4daaf4486` |
 | 0.11.0（P1-READ 重打后） | 217 | `c81af4dd14bdf8ec3017b13672b41ca87a4f59ccbc25b47b573e31efd4ec4e2d` |
@@ -215,8 +215,8 @@ node daniel-bot/app/scripts/upgrade-plugin.mjs \
 
 结论
   与现状一致，无需升级（版本 0.11.0、218 个文件、hash 完全相同）
-  root hash（现状）：8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98
-  root hash（新包）：8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98
+  root hash（现状）：2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10
+  root hash（新包）：2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10
   退出码 0；未写盘。
 ```
 
@@ -410,8 +410,8 @@ upgrade-plugin: 同版本号不同内容：0.11.0 的 hash 1ce31013… → a17ce
 ```
 结论
   与现状一致，无需升级（版本 0.11.0、218 个文件、hash 完全相同）
-  root hash（现状）：8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98
-  root hash（新包）：8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98
+  root hash（现状）：2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10
+  root hash（新包）：2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10
   退出码 0；未写盘。
 ```
 
@@ -624,7 +624,7 @@ node -p "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).dsh.prof
 
 | 来源 | 拼串 | 0.11.0 的结果 |
 |---|---|---|
-| **本手册 / `upgrade-plugin.mjs` / G1 门禁** | `path\0bytes\0sha256\n` | `8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98` |
+| **本手册 / `upgrade-plugin.mjs` / G1 门禁** | `path\0bytes\0sha256\n` | `2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10` |
 | `seed-profile.sh --write-manifest` 生成的 `PLUGIN-MANIFEST.json` | `sha256  size  path\n`（两个空格分隔） | `sha256:6395329196c4bacd0ae63dc9e28f654e60ae0c5f7dec9737c4b5b4139ca56309`（P1-READ 重打前的水印；本包未生成清单） |
 
 两者**都叫 root hash**，但结果不同。拿 seed 的 `root_hash` 去对 G1 / 本脚本，会得到"永远不一致"的假故障。

@@ -23,7 +23,7 @@
  * 4. 拼串：每条 path\0bytes\0sha256\n（\0 = NUL，\n = 换行），按序喂给同一个 SHA-256。
  * 5. 结果：64 位小写 hex 即 root hash。不含时间戳/权限/属主；软链不计入（出现即告警）。
  *
- * 0.11.0 基线：218 个文件 / 8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98
+ * 0.11.0 基线：218 个文件 / 2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10
  *   （2026-11-09 改母本附录 B.4 一句措辞 → 重切语料，18 个文件内容变、文件数不变；上一基线 218 /
  *   268cec49c55d8f948cc78f5591852cf642678f8fbbd6b4649bbd8030825b056c）
  */
@@ -46,7 +46,7 @@ const MIN_FILES = 100
 /** 壳随包的 Node 版本（build/toolchain/node24），用于 engines 兼容性告警。 */
 const SHELL_NODE_MAJOR = 24
 /** 已知基线，仅用于展示与提示，不参与判定。 */
-const BASELINE = { version: '0.11.0', files: 218, rootHash: '8bf188561936b1ab9777410ecd41bb3df0974a41410058ddfa814508c84fba98' }
+const BASELINE = { version: '0.11.0', files: 218, rootHash: '2a8cb3171f5a69622bf71a62867690b5c72149506cbaf793bbc3978720aa0b10' }
 
 const USAGE = `插件升级工具（Daniel Bot 桌面端内嵌插件）
 

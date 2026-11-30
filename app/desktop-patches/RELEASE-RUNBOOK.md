@@ -111,3 +111,29 @@ git push -u origin pc-app-version
 
 ### 凭据
 SSH（`~/.ssh/id_rsa`）已可用，实测 `ls-remote` 通。
+
+---
+
+## 0. 打包前预检（2026-11-13 增补 · 必跑）
+
+```bash
+node daniel-bot/app/scripts/preflight-package.mjs --src /tmp/dsh-build/dsh-src
+```
+
+五件事一次查完：构建树存在、**不在 iCloud 桌面/文稿**、无 fileprovider 属性、补丁==工作树、插件目录在。
+不过就不打包。
+
+### 为什么必须建在 /tmp
+
+2026-11-13 连续两次打包死在 `codesign`：
+
+```
+Daniel Bot Helper (GPU): resource fork, Finder information, or similar detritus not allowed
+```
+
+根因：构建目录在 `~/Desktop`，被 iCloud 同步，`.app` 目录被打了
+`com.apple.FinderInfo` 与 `com.apple.fileprovider.fpfs#P`，codesign 一律拒绝。
+
+**规则**：构建只在 `/tmp/dsh-build/dsh-src`；桌面那份只留档，不用来打包。
+树丢了要重搬时，用 `cp -Rc`（APFS 克隆，秒级），搬完跑一次
+`xattr -cr /tmp/dsh-build/dsh-src`。

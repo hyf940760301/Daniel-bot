@@ -5,17 +5,32 @@
  * 独立运行：
  *   node daniel-bot/app/tests/g0-code-gate.mjs
  *   node daniel-bot/app/tests/g0-code-gate.mjs --src /tmp/dsh-build/dsh-src --patch /path/to.patch
+ *   node daniel-bot/app/tests/g0-code-gate.mjs --src "/Users/huyifan/Desktop/DeepSeek Harness/build/vnext" \
+ *        --patch daniel-bot/app/desktop-patches/0100-vnext.patch --base baseline-v0.2.2-alpha.2
  *
  * 退出码：0 = 全部 PASS（可含 SKIP）；1 = 存在 FAIL。
  *
+ * --base <ref> 语义（「相对基线提交」的补丁）：
+ *   · 不传（默认 HEAD）：补丁 = `git diff HEAD`，即「工作区/暂存区相对 HEAD 的全部改动」。
+ *     这是稳定版口径，行为与引入本参数前完全一致（不回归）。
+ *   · 传 <ref>：补丁 = 「<ref> → 当前工作区」，四条判据全部改为相对 <ref>：
+ *       - G0-1a 干净树取自 <ref>（不是 HEAD），并断言补丁里的新增文件在基线上都不存在
+ *         —— 基线自身可能已含旧补丁（如 vnext 基线快照已带 daniel-plugin），不能只按文件名单点判；
+ *       - G0-1b/1c 在这棵基线树上 `git apply --check` / 真应用补丁；
+ *       - G0-1d 把应用结果与工作区逐字节比对（文件清单取 `git diff <ref>`）；
+ *       - G0-4 对比补丁与 `git diff <ref>..HEAD`；工作区有未提交改动时改用 `git diff <ref>`
+ *         （即补丁必须把未提交改动也包含进去，否则判 FAIL —— 应用结果不可能等于工作区）。
+ *   典型用法：vnext 发布补丁取「基线 tag → HEAD」：
+ *     git -C "/Users/huyifan/Desktop/DeepSeek Harness/build/vnext" diff --binary baseline-v0.2.2-alpha.2..HEAD > .../0100-vnext.patch
+ *
  * 四条判据（每条都要求真实输出，不接受"通过"两字）：
- *   G0-1 补丁可复现：HEAD 干净树上 `git apply --check` 通过，且真应用后 13 个文件与工作区逐字节相同。
+ *   G0-1 补丁可复现：基线干净树上 `git apply --check` 通过，且真应用后补丁涉及的每个文件与工作区逐字节相同。
  *        —— 只跑 --check 会假绿：patch 能应用不等于能把工作区还原成同一棵树。
  *   G0-2 类型检查：`pnpm -C apps/desktop run build`（tsc -b + tsdown）退出 0，且产物真的被重写。
  *   G0-3 官方测试：project-manager / profile 相关 11 个 spec 全绿，打印真实通过数。
  *        —— 注意：`pnpm -C apps/desktop test` 在该仓库**不存在**（apps/desktop 无 test 脚本），
  *           本门禁改用仓库根 node_modules/.bin/vitest 直接跑同一批 spec。
- *   G0-4 补丁与工作区一致：`git diff HEAD` 与补丁文件 sha256 相同、13 个 diff 头。
+ *   G0-4 补丁与工作区一致：补丁与对应 `git diff`（附 --binary）sha256 相同、diff --git 头数量一致。
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -34,8 +49,30 @@ const args = parseArgs(process.argv.slice(2), DEFAULTS)
 const SRC = String(args.src)
 const PATCH = resolve(String(args.patch))
 const TOOLCHAIN = String(args.toolchain)
+// --base 默认 HEAD：不传时补丁口径＝`git diff HEAD`（稳定版，行为不变）。
+const BASE_GIVEN = Object.prototype.hasOwnProperty.call(args, 'base')
+const BASE_REF = BASE_GIVEN ? String(args.base === true ? '' : args.base).trim() : 'HEAD'
 const WORK = join('/tmp', `qa-g0-${String(process.pid)}`)
 const gate = new Gate('G0', '代码门禁')
+
+/** 从补丁文本里取「新增文件」路径（new file mode 段）。 */
+function patchAddedFiles(text) {
+  const added = []
+  let current = null
+  let isNew = false
+  for (const line of String(text).split('\n')) {
+    const head = /^diff --git a\/(.+) b\/(.+)$/.exec(line)
+    if (head) {
+      if (current !== null && isNew) added.push(current)
+      current = head[2]
+      isNew = false
+      continue
+    }
+    if (line.startsWith('new file mode ')) isNew = true
+  }
+  if (current !== null && isNew) added.push(current)
+  return added
+}
 
 /** Run a command with the pinned Node 24 toolchain ahead of PATH. */
 function withToolchain(command, argv, options = {}) {
@@ -51,28 +88,64 @@ function lastLines(text, count = 8) {
 if (!existsSync(join(SRC, '.git'))) {
   gate.check('前置：构建工作区是 git 仓库', { expected: `${SRC}/.git 存在`, actual: '不存在', ok: false, detail: '用 --src 指定源码树' })
   gate.finish()
+  process.exit(1)
 }
+
+// 基线 ref 必须能解析成提交；解析不了就直接停，避免后面拿空 ref 去 archive 造成误判。
+if (BASE_REF === '') {
+  gate.check('G0-0 基线 ref 有取值', {
+    expected: '--base <ref>（如 baseline-v0.2.2-alpha.2）',
+    actual: '--base 后面没有值',
+    ok: false,
+    detail: '不传 --base 时默认 HEAD；传了就必须给 ref。',
+  })
+  gate.finish()
+  process.exit(1)
+}
+const baseResolve = run('git', ['-C', SRC, 'rev-parse', '--verify', '--quiet', `${BASE_REF}^{commit}`])
+const BASE_COMMIT = baseResolve.stdout.trim()
+const BASE_SHORT = BASE_COMMIT.slice(0, 8)
+gate.check(`G0-0 基线 ref 可解析（${BASE_REF}）`, {
+  expected: 'git rev-parse --verify 退出码 0',
+  actual: baseResolve.ok ? `${BASE_REF} → ${BASE_SHORT}` : `退出码 ${String(baseResolve.code)}，stderr: ${baseResolve.stderr.trim()}`,
+  ok: baseResolve.ok && BASE_COMMIT !== '',
+  detail: baseResolve.stderr,
+})
+if (!baseResolve.ok || BASE_COMMIT === '') {
+  gate.finish()
+  process.exit(1)
+}
+
+// 工作区相对 HEAD 是否有未提交改动：决定「相对基线」用提交区间还是含未提交改动的 diff。
+const DIRTY = !run('git', ['-C', SRC, 'diff', '--quiet', 'HEAD']).ok
+const DIFF_RANGE = BASE_REF === 'HEAD' ? 'HEAD' : DIRTY ? BASE_REF : `${BASE_REF}..HEAD`
 
 rmSync(WORK, { recursive: true, force: true })
 mkdirSync(WORK, { recursive: true })
 gate.info(`源码树：${SRC}`)
 gate.info(`补丁：${PATCH}`)
+gate.info(`基线：${BASE_REF}（${BASE_SHORT}）${BASE_REF === 'HEAD' ? ' · 默认口径：补丁 = git diff HEAD' : ` · 相对基线口径：补丁 = ${BASE_REF} → 工作区`}`)
+gate.info(`对比 diff：git diff ${DIFF_RANGE}${DIRTY && BASE_REF !== 'HEAD' ? '（工作区有未提交改动，已并入）' : ''}`)
 gate.info(`临时目录：${WORK}`)
 
 // ── G0-1 补丁可复现 ────────────────────────────────────────────────────────────
 {
-  const head = run('git', ['-C', SRC, 'rev-parse', '--short=8', 'HEAD'])
-  const tarPath = join(WORK, 'head.tar')
+  const tarPath = join(WORK, 'base.tar')
   const tree = join(WORK, 'tree')
   mkdirSync(tree, { recursive: true })
 
-  const archive = run('git', ['-C', SRC, 'archive', '--format=tar', `-o${tarPath}`, 'HEAD'])
+  const patchText = readFileSync(PATCH, 'utf8')
+  const addedFiles = patchAddedFiles(patchText)
+
+  const archive = run('git', ['-C', SRC, 'archive', '--format=tar', `-o${tarPath}`, BASE_COMMIT])
   const unpack = archive.ok ? run('tar', ['-xf', tarPath, '-C', tree]) : { ok: false, stderr: '' }
-  const cleanOfPlugin = !existsSync(join(tree, 'apps', 'desktop', 'src', 'daniel-plugin.ts'))
-  gate.check('G0-1a 干净树取自 HEAD（不含补丁新增文件）', {
-    expected: `HEAD=${head.stdout.trim()} 解包成功且无 daniel-plugin.ts`,
-    actual: `archive=${String(archive.code)} tar=${String(unpack.code)} 无 daniel-plugin.ts=${String(cleanOfPlugin)}`,
-    ok: archive.ok && unpack.ok && cleanOfPlugin,
+  // 基线自身可能已带旧补丁（vnext 基线快照就含 daniel-plugin），所以不能单点判某个文件名；
+  // 改为：补丁里所有「新增文件」在基线树上都必须不存在，才证明干净树取自基线而非工作区。
+  const collisions = addedFiles.filter(file => existsSync(join(tree, file)))
+  gate.check(`G0-1a 干净树取自 ${BASE_REF}（不含补丁新增文件）`, {
+    expected: `${BASE_REF}=${BASE_SHORT} 解包成功；补丁新增 ${String(addedFiles.length)} 个文件在树中都不存在`,
+    actual: `archive=${String(archive.code)} tar=${String(unpack.code)}，新增文件命中 ${String(collisions.length)}${collisions.length === 0 ? '' : `：${collisions.slice(0, 3).join('、')}`}`,
+    ok: archive.ok && unpack.ok && collisions.length === 0,
     detail: archive.stderr || unpack.stderr,
   })
 
@@ -94,7 +167,7 @@ gate.info(`临时目录：${WORK}`)
   })
 
   // 与工作区逐字节比对：证明补丁 = 工作区的全部改动，而不是"能打上"。
-  const changed = run('git', ['-C', SRC, 'diff', 'HEAD', '--name-only']).stdout.trim().split('\n').filter(Boolean)
+  const changed = run('git', ['-C', SRC, 'diff', DIFF_RANGE, '--name-only']).stdout.trim().split('\n').filter(Boolean)
   const mismatches = []
   for (const file of changed) {
     const applied = join(tree, file)
@@ -109,8 +182,8 @@ gate.info(`临时目录：${WORK}`)
     const right = sha256File(live)
     if (left !== right) mismatches.push(`${file}（${left.slice(0, 12)} ≠ ${right.slice(0, 12)}）`)
   }
-  const patchFiles = (readFileSync(PATCH, 'utf8').match(/^diff --git /gm) ?? []).length
-  gate.check('G0-1d 应用结果与工作区文件逐字节一致', {
+  const patchFiles = (patchText.match(/^diff --git /gm) ?? []).length
+  gate.check(`G0-1d 应用结果与工作区文件逐字节一致（diff ${DIFF_RANGE}）`, {
     expected: `${String(patchFiles)} 个文件 sha256 全等，0 失配`,
     actual: `${String(changed.length)} 个文件，失配 ${String(mismatches.length)}${mismatches.length === 0 ? '' : `：${mismatches.slice(0, 3).join('；')}`}`,
     ok: changed.length === patchFiles && mismatches.length === 0,
@@ -175,6 +248,24 @@ gate.info(`临时目录：${WORK}`)
   })
 }
 
+// ── G0-2d 根工程编译（apps/desktop 的 build 跑的就是 `tsc -b`，两个聚合都算）─────
+// 2026-11-18 增：G0-2c 只验 client 聚合，漏掉 host 聚合；测试支持文件命名不合约定时
+// 只有这里会红（`--jsx is not set`），打包才会失败。
+{
+  const root = run(join(SRC, 'node_modules', '.bin', 'tsc'), ['-b'], {
+    cwd: SRC,
+    timeout: 900_000,
+    env: { ...process.env, PATH: `${TOOLCHAIN}:${process.env.PATH ?? ''}`, NODE_OPTIONS: '--max-old-space-size=8192' },
+  })
+  const errs = (root.stdout + root.stderr).match(/error TS\d+/g) ?? []
+  gate.check('G0-2d 根工程编译（tsc -b，与 apps/desktop build 同命令）', {
+    expected: '退出码 0，无 error TS',
+    actual: `退出码 ${String(root.code)}，error TS ${String(errs.length)} 处`,
+    ok: root.code === 0 && errs.length === 0,
+    detail: lastLines(root.stdout + root.stderr, 12),
+  })
+}
+
 // ── G0-3 官方测试（project-manager / profile）──────────────────────────────────
 {
   const specs = [
@@ -228,12 +319,26 @@ gate.info(`临时目录：${WORK}`)
     actual: danielSpec === null ? '输出里没有该文件（未被 vitest 收集）' : `${danielSpec[0]}`,
     ok: Number(danielSpec?.[1] ?? 0) === 5,
   })
+
+  // ── G0-3e UI 标准（UI-STANDARD.md §9：只拦新增违规）──────────────────────
+  {
+    const lint = join(APP, 'scripts', 'check-ui-standard.mjs')
+    const hasLint = existsSync(lint)
+    const r = hasLint ? run('node', [lint, '--src', SRC]) : { ok: false, stdout: '', stderr: '脚本不存在' }
+    const line = (r.stdout || '').split('\n').find(l => l.startsWith('UI 标准检查')) ?? (r.stderr || '').slice(0, 200)
+    gate.check('G0-3e UI 标准（间距/字号/颜色/focus，只拦新增）', {
+      expected: '退出码 0，且没有新增违规',
+      actual: `${r.ok ? 'PASS' : 'FAIL'} · ${line}`,
+      ok: r.ok,
+      detail: r.ok ? undefined : (r.stdout || r.stderr || '').slice(-600),
+    })
+  }
 }
 
 // ── G0-4 补丁与工作区一致 ──────────────────────────────────────────────────────
 {
   const diffPath = join(WORK, 'worktree.diff')
-  const diff = run('git', ['-C', SRC, 'diff', 'HEAD', '--binary'])
+  const diff = run('git', ['-C', SRC, 'diff', DIFF_RANGE, '--binary'])
   writeFileSync(diffPath, diff.stdout)
   const patchSha = sha256File(PATCH)
   const diffSha = sha256File(diffPath)
@@ -242,7 +347,7 @@ gate.info(`临时目录：${WORK}`)
   const patchHeads = (readFileSync(PATCH, 'utf8').match(/^diff --git /gm) ?? []).length
   const diffHeads = (diff.stdout.match(/^diff --git /gm) ?? []).length
 
-  gate.check('G0-4 补丁文件 == 工作区 git diff HEAD（逐字节）', {
+  gate.check(`G0-4 补丁文件 == 工作区 git diff ${DIFF_RANGE}（逐字节）`, {
     expected: `sha256 相同、patch 与 diff 的 diff --git 数量相同、字节数相同`,
     actual: `patch ${patchSha.slice(0, 16)}… ${String(patchBytes)}B，diff ${diffSha.slice(0, 16)}… ${String(diffBytes)}B；diff --git ${String(patchHeads)} vs ${String(diffHeads)}`,
     ok: diff.ok && patchSha === diffSha && diffHeads === patchHeads,

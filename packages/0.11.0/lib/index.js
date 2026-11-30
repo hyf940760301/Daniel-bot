@@ -18,6 +18,7 @@ import { loadDep } from './deps.js'
 import { brandView, brandList, skillsList, channelView, kolFullView, planView, renameAndScrub, ANSWER_POLICY } from './normalize.js'
 import { finalizeOutput, TRACE_MODES, TRACE_DEFAULT_MODE, TRACE_TOOLS, assertTrace, buildTraceSections } from './trace.js'
 import { CLARIFY_TOPICS, TOOL_COMMAND, runClarify } from './clarify.js'
+import { KOL_NODES, locateNode, planNodes, cpmOf, judgeCpm, budgetOf, dailyOf, gapsOf, writeIntentOf, failureText, ownershipStats } from './kol-guide.js'
 import { addPlan, claimPlan, newPlanStore, openDefaultsView, openPlanParams, openPlanEstimate, researchStatusView, PLAN_TTL_MS as RESEARCH_PLAN_TTL_MS } from './research.js'
 import { execFile, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -1504,4 +1505,67 @@ export function apply(ctx, config) {
       return clean({ ok: r.ok, command: rec.argv.join(' '), exitCode: r.exitCode, data: r.data, error: r.error })
     },
   }))
+
+  /* ── 红人链路引导（只读，不写任何系统）────────────────────────── */
+  ctx.tools.register(tool({
+    name: 'kol_guide',
+    description:
+      '[Daniel] 红人链路引导：把用户一句话定位到三阶段 34 个节点中的某一步，返回这一步做什么、归属' +
+      '（Bot 能闭环 / 要去别处做 / 没有依据）、这一轮的计划，以及必须明说的缺口。' +
+      '**只给引导，不替用户决定**；缺口要照实说"没有标准"，不要编。',
+    parameters: {
+      question: { type: 'string', required: true, description: '用户原话，例如「我想给这个项目找红人，要怎么做」' },
+      from: { type: 'string', description: '计划起点节点编号，默认取定位到的节点' },
+      to: { type: 'string', description: '计划终点节点编号，默认 2.7（落库）' },
+    },
+    execute: async (args) => {
+      const hit = locateNode(args && args.question)
+      const from = String((args && args.from) || (hit && hit.id) || '1.2')
+      const to = String((args && args.to) || '2.7')
+      return clean({
+        ok: true,
+        data: {
+          定位: hit || { 说明: '没听出在哪一步，先问清楚项目与目标' },
+          计划: planNodes(from, to),
+          归属统计: ownershipStats(),
+          缺口: gapsOf(),
+          回答提示: '按「你在第几步 → 这一步做什么 → 这一轮怎么走」讲；不要一次倒出 34 步；缺口照实说。',
+        },
+      })
+    },
+  }))
+
+  ctx.tools.register(tool({
+    name: 'kol_calc',
+    description:
+      '[Daniel] 红人报价与预算的算账工具（只算，不判断人）：给定报价与近 10 条均播算 CPM 并对照基准；' +
+      '给定条数与预算算单条上限、提示是否超；给定周目标与沟通成功率算每日发送量。' +
+      '**必须用均播，不要用粉丝数**；成功率没给就返回"让用户给"，不要瞎猜。',
+    parameters: {
+      quote: { type: 'number', description: '报价（美元）' },
+      avgViews: { type: 'number', description: '近 10 条平均播放' },
+      platform: { type: 'string', description: 'youtube / instagram / tiktok', enum: ['youtube', 'instagram', 'tiktok'] },
+      q4: { type: 'boolean', description: '是否 Q4 旺季' },
+      count: { type: 'number', description: '目标条数' },
+      budget: { type: 'number', description: '总预算（美元）' },
+      weeklyTarget: { type: 'number', description: '每周目标条数' },
+      successRate: { type: 'number', description: '沟通成功率（0–1），没给就不算' },
+    },
+    execute: async (args) => {
+      const a = args || {}
+      const data = {}
+      if (a.quote !== undefined && a.avgViews !== undefined) {
+        const c = cpmOf(Number(a.quote), Number(a.avgViews))
+        data.CPM = c
+        if (c.ok) data.判断 = judgeCpm(c.cpm, String(a.platform || 'youtube'), Boolean(a.q4))
+      }
+      if (a.count !== undefined && a.budget !== undefined) {
+        data.预算 = budgetOf({ count: Number(a.count), budget: Number(a.budget), quote: a.quote !== undefined ? Number(a.quote) : undefined })
+      }
+      if (a.weeklyTarget !== undefined) {
+        data.每日发送 = dailyOf(Number(a.weeklyTarget), Number(a.successRate))
+      }
+      return clean({ ok: true, data: { ...data, 回答提示: '给数、给依据、给选项；不替用户拍板。' } })
+    },
+  })) 
 }

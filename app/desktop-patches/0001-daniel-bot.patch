@@ -1530,7 +1530,7 @@ index ff09b8b7..31936236 100644
      for (const [key, value] of Object.entries(values)) {
        execFileSync('/usr/bin/plutil', ['-replace', key, '-json', JSON.stringify(value), plist])
 diff --git a/apps/desktop/scripts/electron-builder-config.mjs b/apps/desktop/scripts/electron-builder-config.mjs
-index cf0c19e8..cdc5e73c 100644
+index cf0c19e8..34e977d4 100644
 --- a/apps/desktop/scripts/electron-builder-config.mjs
 +++ b/apps/desktop/scripts/electron-builder-config.mjs
 @@ -1,13 +1,16 @@
@@ -1654,6 +1654,24 @@ index cf0c19e8..cdc5e73c 100644
        sign: !unsigned,
        writeUpdateInfo: false,
      },
+@@ -200,6 +229,17 @@ export function createElectronBuilderConfig(
+       resolveDesktopPolicyConfig(policy)
+     },
+     afterPack: async context => {
++      // codesign 拒绝带 detritus 的二进制（典型报错：resource fork, Finder information,
++      // or similar detritus not allowed）。解包出来的文件常带 com.apple.provenance，
++      // 在签名前统一清一次；清不掉也不阻断，真问题让 codesign 自己报。
++      if (resolvedPlatform === 'darwin') {
++        const appPath = join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`)
++        try {
++          await promisify(execFile)('xattr', ['-cr', appPath])
++        } catch (error) {
++          console.warn(`[afterPack] 清理扩展属性失败（不阻断）：${String(error && error.message ? error.message : error).slice(0, 200)}`)
++        }
++      }
+       const { verifyDesktopRuntime } = await import('../lib/types/runtime-tree.js')
+       const resourcesDir = context.packager.getResourcesDir(context.appOutDir)
+       if (resolvedPlatform === 'darwin' && update !== undefined) {
 diff --git a/apps/desktop/scripts/package-macos.ts b/apps/desktop/scripts/package-macos.ts
 index 4ba0fd12..3b855650 100644
 --- a/apps/desktop/scripts/package-macos.ts
@@ -12371,6 +12389,340 @@ index 00000000..70ff3a93
 +    </Modal>
 +  )
 +}
+diff --git a/packages/client/ui-capability-map/src/client/KolGuide.module.css b/packages/client/ui-capability-map/src/client/KolGuide.module.css
+new file mode 100644
+index 00000000..d127aa42
+--- /dev/null
++++ b/packages/client/ui-capability-map/src/client/KolGuide.module.css
+@@ -0,0 +1,187 @@
++/* 红人链路视图（KolGuide.tsx）：320px 面板与 720px 弹窗共用同一套结构。 */
++.wrap {
++  display: flex;
++  flex-direction: column;
++  gap: 12px;
++  min-height: 0;
++}
++
++.head {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: 8px;
++}
++
++.title {
++  margin: 0;
++  font-size: 14px;
++  font-weight: 600;
++}
++
++.subtitle {
++  margin: 2px 0 0;
++  font-size: 12px;
++  color: var(--dsh-text-secondary, #6b7280);
++  line-height: 1.5;
++}
++
++.back {
++  flex: none;
++  padding: 4px 8px;
++  border: 1px solid var(--dsh-border, #e6e8ec);
++  border-radius: 6px;
++  background: transparent;
++  color: inherit;
++  font: inherit;
++  font-size: 12px;
++  cursor: pointer;
++}
++
++.phase {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++}
++
++.phaseHead {
++  display: flex;
++  align-items: baseline;
++  gap: 6px;
++  font-size: 12px;
++  font-weight: 600;
++}
++
++.phaseHint {
++  font-size: 12px;
++  font-weight: 400;
++  color: var(--dsh-text-secondary, #6b7280);
++}
++
++.nodes {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++}
++
++.nodeRow {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  width: 100%;
++  padding: 4px 6px;
++  border: 1px solid transparent;
++  border-radius: 6px;
++  background: transparent;
++  font: inherit;
++  color: inherit;
++  text-align: left;
++  cursor: pointer;
++}
++
++.nodeRow:hover,
++.nodeRow:focus-visible {
++  border-color: var(--dsh-border, #e6e8ec);
++}
++
++.nodeRow[data-open='true'] {
++  border-color: var(--dsh-border, #e6e8ec);
++  background: var(--dsh-surface-subtle, #f7f8fa);
++}
++
++.nodeId {
++  flex: none;
++  min-width: 28px;
++  font-size: 12px;
++  font-variant-numeric: tabular-nums;
++  color: var(--dsh-text-secondary, #6b7280);
++}
++
++.nodeName {
++  flex: 1;
++  font-size: 13px;
++  line-height: 1.4;
++}
++
++.badge {
++  flex: none;
++  padding: 1px 6px;
++  border-radius: 999px;
++  font-size: 11px;
++  line-height: 1.6;
++  white-space: nowrap;
++}
++
++.badgeBot {
++  background: var(--dsh-good-soft, #e7f6ef);
++  color: #0b6b4b;
++}
++
++.badgeHandoff {
++  background: var(--dsh-info-soft, #eef2ff);
++  color: #3730a3;
++}
++
++.badgeGap {
++  background: var(--dsh-bad-soft, #fdeaea);
++  color: #991b1b;
++}
++
++.detail {
++  margin: 2px 0 6px 34px;
++  padding: 8px 10px;
++  border-left: 2px solid var(--dsh-border, #e6e8ec);
++  display: flex;
++  flex-direction: column;
++  gap: 6px;
++}
++
++.what {
++  margin: 0;
++  font-size: 12px;
++  line-height: 1.6;
++}
++
++.exampleLabel {
++  font-size: 11px;
++  color: var(--dsh-text-secondary, #6b7280);
++}
++
++.example {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++  margin: 0;
++  font-size: 12px;
++  line-height: 1.5;
++}
++
++.fill {
++  flex: none;
++  padding: 2px 8px;
++  border: 1px solid var(--dsh-border, #e6e8ec);
++  border-radius: 6px;
++  background: transparent;
++  font: inherit;
++  font-size: 11px;
++  cursor: pointer;
++}
++
++.gapNote {
++  margin: 0;
++  font-size: 11px;
++  color: #991b1b;
++  line-height: 1.5;
++}
++
++.legend {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++  font-size: 11px;
++  color: var(--dsh-text-secondary, #6b7280);
++}
+diff --git a/packages/client/ui-capability-map/src/client/KolGuide.tsx b/packages/client/ui-capability-map/src/client/KolGuide.tsx
+new file mode 100644
+index 00000000..43848990
+--- /dev/null
++++ b/packages/client/ui-capability-map/src/client/KolGuide.tsx
+@@ -0,0 +1,135 @@
++/**
++ * 红人链路：三阶段 34 个节点，每一步标清"Bot 做 / 去别处做 / 没有依据"。
++ *
++ * 定位（见 PRODUCT-RULES）：这是引导，不是审批。点节点只展开它做什么、
++ * 可以怎么说；点"写进输入框"只写一份未发送草稿，不代发、不替用户决定。
++ */
++import { useState } from 'react'
++import type { ReactNode } from 'react'
++import type { Translate } from '@deepseek-ai/dsh-client-ui-slots'
++import { KOL_NODES, KOL_PHASES } from './kol-guide.data.ts'
++import type { KolNode, KolOwnership } from './kol-guide.data.ts'
++import type { PrefillResult } from './prefill.ts'
++import type { CapabilityMapKey } from './locales.ts'
++import css from './KolGuide.module.css'
++
++/** Props of the KOL workflow view. */
++export interface KolGuideProps {
++  /** Panel dictionary. */
++  readonly t: Translate<CapabilityMapKey>
++  /** Put one phrase into the composer, unsent. */
++  readonly prefill: (phrase: string) => PrefillResult
++  /** Called after a successful fill. */
++  readonly onFilled?: (() => void) | undefined
++  /** Back to the capability guide. */
++  readonly onBack: () => void
++}
++
++/** 归属 → 文案与样式。 */
++function ownMeta(t: Translate<CapabilityMapKey>, own: KolOwnership): { label: string, cls: string } {
++  if (own === 'bot') return { label: t('kol.bot'), cls: css.badgeBot ?? '' }
++  if (own === 'handoff') return { label: t('kol.handoff'), cls: css.badgeHandoff ?? '' }
++  return { label: t('kol.gap'), cls: css.badgeGap ?? '' }
++}
++
++/**
++ * Render one node row plus, when open, its detail.
++ * @param props - node, open state, and the fill bridge.
++ * @returns the row and its optional detail.
++ */
++function NodeRow({ node, open, onToggle, t, prefill, onFilled }: {
++  node: KolNode
++  open: boolean
++  onToggle: () => void
++  t: Translate<CapabilityMapKey>
++  prefill: (phrase: string) => PrefillResult
++  onFilled?: (() => void) | undefined
++}): ReactNode {
++  const meta = ownMeta(t, node.own)
++  return (
++    <li>
++      <button
++        type="button"
++        className={css.nodeRow}
++        data-open={open}
++        aria-expanded={open}
++        onClick={onToggle}
++      >
++        <span className={css.nodeId}>{node.id}</span>
++        <span className={css.nodeName}>{node.name}</span>
++        <span className={`${css.badge} ${meta.cls}`}>{meta.label}</span>
++      </button>
++      {open && (
++        <div className={css.detail}>
++          <p className={css.what}>{node.what}</p>
++          {node.own === 'gap'
++            ? <p className={css.gapNote}>{t('kol.gap')} · {t('kol.gapNote' as CapabilityMapKey)}</p>
++            : (
++              <p className={css.example}>
++                <span>
++                  <span className={css.exampleLabel}>{t('kol.example')}</span>
++                  <br />
++                  {node.example}
++                </span>
++                <button
++                  type="button"
++                  className={css.fill}
++                  onClick={() => {
++                    if (prefill(node.example) === 'filled') onFilled?.()
++                  }}
++                >
++                  {t('kol.fill')}
++                </button>
++              </p>
++            )}
++        </div>
++      )}
++    </li>
++  )
++}
++
++/**
++ * Render the KOL workflow view.
++ * @param props - dictionary, prefill bridge, back command.
++ * @returns the three stages with their nodes.
++ */
++export function KolGuide({ t, prefill, onFilled, onBack }: KolGuideProps): ReactNode {
++  const [openId, setOpenId] = useState<string | null>(null)
++  return (
++    <div className={css.wrap} role="region" aria-label={t('kol.region')}>
++      <div className={css.head}>
++        <div>
++          <h3 className={css.title}>{t('kol.title')}</h3>
++          <p className={css.subtitle}>{t('kol.subtitle')}</p>
++        </div>
++        <button type="button" className={css.back} onClick={onBack}>{t('kol.back')}</button>
++      </div>
++      <div className={css.legend}>
++        {KOL_PHASES.map(p => (
++          <span key={p.id}>{p.id} · {p.name}</span>
++        ))}
++      </div>
++      {KOL_PHASES.map(p => (
++        <section className={css.phase} key={p.id} aria-label={p.name}>
++          <div className={css.phaseHead}>
++            <span>{p.id} · {p.name}</span>
++            <span className={css.phaseHint}>{p.hint}</span>
++          </div>
++          <ul className={css.nodes}>
++            {KOL_NODES.filter(n => n.phase === p.id).map(node => (
++              <NodeRow
++                key={node.id}
++                node={node}
++                open={openId === node.id}
++                onToggle={() => { setOpenId(cur => (cur === node.id ? null : node.id)) }}
++                t={t}
++                prefill={prefill}
++                onFilled={onFilled}
++              />
++            ))}
++          </ul>
++        </section>
++      ))}
++    </div>
++  )
++}
 diff --git a/packages/client/ui-capability-map/src/client/NextSteps.module.css b/packages/client/ui-capability-map/src/client/NextSteps.module.css
 new file mode 100644
 index 00000000..6a45f7a1
@@ -14243,10 +14595,10 @@ index 00000000..8fbd7bc9
 +}
 diff --git a/packages/client/ui-capability-map/src/client/RoleGuide.tsx b/packages/client/ui-capability-map/src/client/RoleGuide.tsx
 new file mode 100644
-index 00000000..5032c42f
+index 00000000..30b579f7
 --- /dev/null
 +++ b/packages/client/ui-capability-map/src/client/RoleGuide.tsx
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,234 @@
 +/**
 + * The capability guide: the panel that answers "能做什么" in the voice of a
 + * marketing assistant, not in Daniel's module vocabulary.
@@ -14274,6 +14626,7 @@ index 00000000..5032c42f
 +import type { ReactNode } from 'react'
 +import type { Translate } from '@deepseek-ai/dsh-client-ui-slots'
 +import { CAPABILITY_GUIDE } from './capability-guide.data.ts'
++import { KolGuide } from './KolGuide.tsx'
 +import type { CapabilityGroup, CapabilityItem } from './capability-guide.data.ts'
 +import type { PrefillResult } from './prefill.ts'
 +import type { CapabilityMapKey } from './locales.ts'
@@ -14369,6 +14722,7 @@ index 00000000..5032c42f
 +export function RoleGuide({
 +  t, prefill, onFilled, onOpenModules, variant,
 +}: RoleGuideProps): ReactNode {
++  const [kolOpen, setKolOpen] = useState(false)
 +  const [query, setQuery] = useState('')
 +  const [peek, setPeek] = useState<string | null>(null)
 +  const [notice, setNotice] = useState<string | null>(null)
@@ -14381,6 +14735,10 @@ index 00000000..5032c42f
 +      return
 +    }
 +    setNotice(t('guide.fillUnavailable'))
++  }
++
++  if (kolOpen) {
++    return <KolGuide t={t} prefill={prefill} onFilled={onFilled} onBack={() => { setKolOpen(false) }} />
 +  }
 +
 +  return (
@@ -14464,6 +14822,9 @@ index 00000000..5032c42f
 +      {notice !== null && <p className={css.notice} role="status">{notice}</p>}
 +
 +      <div className={css.footer}>
++        <button type="button" className={css.modulesEntry} onClick={() => { setKolOpen(true) }}>
++          {t('kol.entry')}
++        </button>
 +        <button type="button" className={css.modulesEntry} onClick={onOpenModules}>
 +          {t('guide.modulesEntry')}
 +        </button>
@@ -18519,12 +18880,100 @@ index 00000000..42520594
 +    inject: entryFace,
 +  }, HeroCapabilityEntry))
 +}
+diff --git a/packages/client/ui-capability-map/src/client/kol-guide.data.ts b/packages/client/ui-capability-map/src/client/kol-guide.data.ts
+new file mode 100644
+index 00000000..43490de6
+--- /dev/null
++++ b/packages/client/ui-capability-map/src/client/kol-guide.data.ts
+@@ -0,0 +1,82 @@
++/**
++ * 红人线的三阶段 / 34 个节点（数据，不是文案拼装）。
++ *
++ * 为什么单独一份：结构由业务侧确认过（S1），归属只有三种——bot 能完整产出、
++ * handoff 要去别处做、gap 没有依据。界面只读这份数据，改结构只改这里。
++ */
++
++/** 节点归属：Bot 能闭环、需去别处、没有依据。 */
++export type KolOwnership = 'bot' | 'handoff' | 'gap'
++
++/** 一个节点。 */
++export interface KolNode {
++  /** 编码，如 2.4。 */
++  readonly id: string
++  /** 阶段编号。 */
++  readonly phase: string
++  /** 节点名。 */
++  readonly name: string
++  /** 归属。 */
++  readonly own: KolOwnership
++  /** 这一步做什么，一句话。 */
++  readonly what: string
++  /** 用户可以直接说的一句话，点一下写进输入框。 */
++  readonly example: string
++}
++
++/** 一个阶段。 */
++export interface KolPhase {
++  /** 阶段编号。 */
++  readonly id: string
++  /** 阶段名。 */
++  readonly name: string
++  /** 一句话说明。 */
++  readonly hint: string
++}
++
++/** 三个阶段。 */
++export const KOL_PHASES: readonly KolPhase[] = [
++  { id: '1', name: '搜索前准备', hint: '动手找之前，先把产品、目标、词表定下来' },
++  { id: '2', name: '找红人', hint: '检索、富化、筛选、交付、落库' },
++  { id: '3', name: '红人建联', hint: '从第一封信到复盘入库' },
++]
++
++/** 34 个节点。 */
++export const KOL_NODES: readonly KolNode[] = [
++  { id: '1.1', phase: '1', name: 'Kickoff 会', own: 'handoff', what: '对齐目标、节点与分工，产出在会议里', example: '帮我把这次 Kickoff 要确认的事列成一张清单' },
++  { id: '1.2', phase: '1', name: '拆产品信息', own: 'bot', what: '把 brief 拆成定位、卖点、竞品、待确认问题', example: '帮我拆一下这个产品的 brief' },
++  { id: '1.3', phase: '1', name: 'FAB 轻量版', own: 'bot', what: '卖点排序与竞品对比，给红人话术打底', example: '帮我写这个产品的 FAB 轻量版' },
++  { id: '1.4', phase: '1', name: '定目标与预算', own: 'bot', what: '条数、带量目标、单条均价上限', example: '20 条、2 万预算，帮我算单价上限' },
++  { id: '1.5', phase: '1', name: '定检索策略', own: 'bot', what: '品类词、竞品词、场景词三组词表', example: '帮我出一版检索词，品类、竞品、场景都要' },
++  { id: '1.6', phase: '1', name: '确认渠道范围', own: 'gap', what: 'TT / Ins 接不进来，只能承诺 YouTube', example: '除了 YouTube，你们还能找哪些平台的人' },
++
++  { id: '2.1', phase: '2', name: '深度检索', own: 'bot', what: '按品牌与竞品搜第一版候选', example: '帮我找做智能眼镜测评的美国人' },
++  { id: '2.2', phase: '2', name: '开放扩圈', own: 'bot', what: '按主题扩圈，单市场生效', example: '再扩一圈，看看有没有漏掉的人' },
++  { id: '2.3', phase: '2', name: '富化', own: 'bot', what: '补订阅数、国家、标签、邮箱', example: '把邮箱和受众国家补齐' },
++  { id: '2.4', phase: '2', name: '门槛筛选', own: 'bot', what: '按粉丝、均播、互动、更新频率筛', example: '均播低于 5000 的不要，帮我筛一遍' },
++  { id: '2.5', phase: '2', name: '去重', own: 'bot', what: '跟历史名单比对，剔除重复', example: '看看这批人有没有跟别的项目重复' },
++  { id: '2.6', phase: '2', name: '名单交付', own: 'bot', what: '一行一个人，带一句话理由', example: '出一版待审清单，每人带理由' },
++  { id: '2.7', phase: '2', name: '落库 Daniel', own: 'bot', what: '写进品牌下的名单，写前给变更清单', example: '把这些人写进 Daniel 的 Halliday 名单' },
++  { id: '2.8', phase: '2', name: '内审', own: 'handoff', what: 'leader 自己审，Bot 只准备材料', example: '帮我把清单整理成 leader 好审的样子' },
++  { id: '2.9', phase: '2', name: '邮箱有效性', own: 'bot', what: '标出可疑或缺失的邮箱', example: '这批人里哪些邮箱可能有问题' },
++
++  { id: '3.1', phase: '3', name: '写首封', own: 'bot', what: '定制化首封，变量与称呼都对', example: '帮我给这个人写一封首封' },
++  { id: '3.2', phase: '3', name: '批量发送', own: 'handoff', what: '在 Nox 或邮箱里发，Bot 不代发', example: '帮我准备批量发送要用的内容' },
++  { id: '3.3', phase: '3', name: '跟进 bump', own: 'bot', what: '一周不回发第二封，再不回发第三封', example: '他一周没回，帮我写跟进' },
++  { id: '3.4', phase: '3', name: '回信处理', own: 'bot', what: '判断对方意图，给下一步动作', example: '他回了个价格，我怎么接' },
++  { id: '3.5', phase: '3', name: '报价判断', own: 'bot', what: '用均播算 CPM，对照基准给建议', example: '他要 2000 美金一条，贵吗' },
++  { id: '3.6', phase: '3', name: '条款确认', own: 'bot', what: '六项基础条款逐条确认', example: '帮我把合作条款列出来逐条确认' },
++  { id: '3.7', phase: '3', name: '砍价', own: 'bot', what: '先算目标价，再按四步话术谈', example: '帮我想怎么把这价砍下来' },
++  { id: '3.8', phase: '3', name: 'CRM 提报', own: 'handoff', what: '去 CRM 提交，Bot 给字段清单', example: '帮我整理 CRM 提报要填的字段' },
++  { id: '3.9', phase: '3', name: '出合同', own: 'bot', what: '金额超过门槛必须签，条款按实际填', example: '帮我出一份合作合同' },
++  { id: '3.10', phase: '3', name: '合同签署', own: 'handoff', what: '找负责人签名，签完归档', example: '合同签完要放哪、找谁签' },
++  { id: '3.11', phase: '3', name: '寄样', own: 'handoff', what: '仓库发货，Bot 记单号', example: '帮我写收地址和寄样的邮件' },
++  { id: '3.12', phase: '3', name: 'guideline', own: 'bot', what: '九块内容，关键页要指路', example: '帮我写拍摄要求 guideline' },
++  { id: '3.13', phase: '3', name: '样机问题', own: 'handoff', what: '技术同学答复，24 小时内', example: '网红说机器有问题，我该找谁' },
++  { id: '3.14', phase: '3', name: 'preview 审核', own: 'bot', what: '五项检查，给出必须改与可留', example: '帮我审一下他的视频' },
++  { id: '3.15', phase: '3', name: 'UTM / 短链', own: 'handoff', what: '在 Nox 短链管理里建，对外用 UV', example: '帮我把这条链接做成可追踪的' },
++  { id: '3.16', phase: '3', name: '发布跟进', own: 'handoff', what: '网红发布，Bot 到点提醒', example: '他还没发，帮我写催稿' },
++  { id: '3.17', phase: '3', name: '复盘', own: 'bot', what: '24h、3 天、7 天看数据，出结论', example: '这条视频效果怎么样，帮我复盘' },
++  { id: '3.18', phase: '3', name: '请款', own: 'handoff', what: '飞书审批里走，Bot 给字段清单', example: '帮我把请款要填的字段列出来' },
++  { id: '3.19', phase: '3', name: '入库复用', own: 'bot', what: '表现好的进库，标注适用品类', example: '这个号表现不错，帮我记进红人库' },
++]
 diff --git a/packages/client/ui-capability-map/src/client/locales.ts b/packages/client/ui-capability-map/src/client/locales.ts
 new file mode 100644
-index 00000000..c77901d8
+index 00000000..345d923d
 --- /dev/null
 +++ b/packages/client/ui-capability-map/src/client/locales.ts
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,378 @@
 +/**
 + * `capability-map` namespace dictionaries for the left execution rail.
 + *
@@ -18540,6 +18989,18 @@ index 00000000..c77901d8
 +export const zh = {
 +  'map.title': '能做什么',
 +  'map.subtitle': '营销助手 · 直接说你要什么',
++  'kol.entry': '红人链路',
++  'kol.title': '红人链路',
++  'kol.subtitle': '三个阶段、34 步，走到哪一步都看得见',
++  'kol.back': '返回',
++  'kol.bot': 'Bot 做',
++  'kol.handoff': '去别处做',
++  'kol.gap': '没有依据',
++  'kol.example': '可以这样说',
++  'kol.fill': '写进输入框',
++  'kol.region': '红人链路',
++  'kol.gapNote': '这块没有标准，Bot 会直说，不编。',
++
 +  'map.open': '能做什么',
 +  'map.collapse': '收起能做什么',
 +  'map.region': '能做什么',
@@ -18723,6 +19184,18 @@ index 00000000..c77901d8
 +export const en = {
 +  'map.title': 'What I can do',
 +  'map.subtitle': 'Your marketing assistant · just say what you need',
++  'kol.entry': 'KOL workflow',
++  'kol.title': 'KOL workflow',
++  'kol.subtitle': 'Three stages, 34 steps — you always know where you are',
++  'kol.back': 'Back',
++  'kol.bot': 'I do it',
++  'kol.handoff': 'Done elsewhere',
++  'kol.gap': 'No basis',
++  'kol.example': 'Try saying',
++  'kol.fill': 'Put in the box',
++  'kol.region': 'KOL workflow',
++  'kol.gapNote': 'No standard here — I say so instead of inventing one.',
++
 +  'map.open': 'What can I do',
 +  'map.collapse': 'Collapse what I can do',
 +  'map.region': 'What I can do',
@@ -23173,10 +23646,10 @@ index 00000000..bdc98cc2
 +})
 diff --git a/packages/client/ui-capability-map/tests/capability-map.client.spec.tsx b/packages/client/ui-capability-map/tests/capability-map.client.spec.tsx
 new file mode 100644
-index 00000000..c6a170d3
+index 00000000..417526a8
 --- /dev/null
 +++ b/packages/client/ui-capability-map/tests/capability-map.client.spec.tsx
-@@ -0,0 +1,454 @@
+@@ -0,0 +1,455 @@
 +// @vitest-environment jsdom
 +/**
 + * The rail shell's behavioural contract (S6.4 / D-078): the frame owns the open
@@ -23366,10 +23839,11 @@ index 00000000..c6a170d3
 +    expect(within(panel).getByRole('searchbox')).toBeTruthy()
 +    expect(panel.textContent).toContain(en['guide.intro'])
 +    expect(within(panel).getAllByRole('heading', { level: 3 })).toHaveLength(CAPABILITY_GUIDE.length)
-+    // The only controls are the close button, the capability rows, and the one
-+    // footer entry; there is no second navigation and no data action.
++    // The controls are the close button, the capability rows, and two footer
++    // entries: the KOL workflow view (this week's guide) and the Daniel module
++    // view. Both stay read-only — no link, no data action.
 +    const items = CAPABILITY_GUIDE.flatMap(group => group.items)
-+    expect(within(panel).getAllByRole('button')).toHaveLength(items.length + 2)
++    expect(within(panel).getAllByRole('button')).toHaveLength(items.length + 3)
 +    expect(panel.querySelectorAll('a')).toHaveLength(0)
 +    expect(panel.querySelectorAll('[data-module]')).toHaveLength(0)
 +  })
@@ -25370,6 +25844,65 @@ index 00000000..50a51dfc
 +        || line.trim() === 'border: 0;'
 +      expect(tokenised, `hardcoded colour: ${line.trim()}`).toBe(true)
 +    }
++  })
++})
+diff --git a/packages/client/ui-capability-map/tests/kol-guide.client.spec.tsx b/packages/client/ui-capability-map/tests/kol-guide.client.spec.tsx
+new file mode 100644
+index 00000000..e1aacda9
+--- /dev/null
++++ b/packages/client/ui-capability-map/tests/kol-guide.client.spec.tsx
+@@ -0,0 +1,53 @@
++// @vitest-environment jsdom
++/**
++ * 红人链路视图的契约：三阶段 34 个节点；点节点展开"做什么 + 可以怎么说"；
++ * 点"写进输入框"只写一份未发送草稿；缺口节点不给填充按钮，直接说明没有依据。
++ */
++import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
++import { afterEach, describe, expect, it, vi } from 'vitest'
++import { KolGuide } from '../src/client/KolGuide.tsx'
++import { KOL_NODES, KOL_PHASES } from '../src/client/kol-guide.data.ts'
++import { zh } from '../src/client/locales.ts'
++
++const t = ((key: string) => (zh as Record<string, string>)[key] ?? key) as never
++
++afterEach(() => { cleanup() })
++
++describe('红人链路视图', () => {
++  it('三个阶段、34 个节点，编号从 1.1 到 3.19', () => {
++    render(<KolGuide t={t} prefill={() => 'filled'} onBack={() => {}} />)
++    const region = screen.getByRole('region', { name: zh['kol.region'] })
++    expect(within(region).getAllByRole('listitem')).toHaveLength(34)
++    expect(KOL_PHASES).toHaveLength(3)
++    expect(KOL_NODES[0]?.id).toBe('1.1')
++    expect(KOL_NODES.at(-1)?.id).toBe('3.19')
++  })
++
++  it('点节点展开说明，再点一次收起', () => {
++    render(<KolGuide t={t} prefill={() => 'filled'} onBack={() => {}} />)
++    const row = screen.getByRole('button', { name: /2\.1/ })
++    expect(row.getAttribute('aria-expanded')).toBe('false')
++    fireEvent.click(row)
++    expect(row.getAttribute('aria-expanded')).toBe('true')
++    expect(screen.getByText(/按品牌与竞品搜第一版候选/)).toBeTruthy()
++    fireEvent.click(row)
++    expect(row.getAttribute('aria-expanded')).toBe('false')
++  })
++
++  it('点"写进输入框"只调 prefill，不发送', () => {
++    const prefill = vi.fn(() => 'filled' as const)
++    const onFilled = vi.fn()
++    render(<KolGuide t={t} prefill={prefill} onFilled={onFilled} onBack={() => {}} />)
++    fireEvent.click(screen.getByRole('button', { name: /3\.5/ }))
++    fireEvent.click(screen.getByRole('button', { name: zh['kol.fill'] }))
++    expect(prefill).toHaveBeenCalledWith('他要 2000 美金一条，贵吗')
++    expect(onFilled).toHaveBeenCalledTimes(1)
++  })
++
++  it('缺口节点不给填充按钮，直接说明没有依据', () => {
++    render(<KolGuide t={t} prefill={() => 'filled'} onBack={() => {}} />)
++    fireEvent.click(screen.getByRole('button', { name: /1\.6/ }))
++    expect(screen.queryByRole('button', { name: zh['kol.fill'] })).toBeNull()
++    expect(screen.getByText(new RegExp(zh['kol.gapNote']))).toBeTruthy()
 +  })
 +})
 diff --git a/packages/client/ui-capability-map/tests/next-steps.client.spec.tsx b/packages/client/ui-capability-map/tests/next-steps.client.spec.tsx

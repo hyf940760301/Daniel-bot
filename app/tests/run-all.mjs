@@ -22,7 +22,8 @@ const ALL = [
   ['g1', 'g1-contract-gate.mjs', 'G1 契约门禁'],
   ['g2', 'g2-packaging-gate.mjs', 'G2 打包门禁'],
   ['g3', 'g3-install-gate.mjs', 'G3 安装后运行门禁'],
-  ['g4', 'g4-crash-recovery-gate.mjs', 'G4 真机恢复演练（占位）'],
+  ['g5', 'g5-write-ledger-gate.mjs', 'G5 写入账本门禁'],
+  ['g4', 'g4-crash-recovery-gate.mjs', 'G4 真机恢复演练（占位，不参与发版判定）'],
 ]
 
 const argv = process.argv.slice(2)

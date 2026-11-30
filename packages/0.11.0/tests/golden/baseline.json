@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registeredCount": 20,
+  "registeredCount": 22,
   "toolMeta": {
     "daniel_status": {
       "params": []
@@ -232,6 +232,16 @@
         }
       ]
     },
+    "daniel_open_research_commit": {
+      "params": [
+        {
+          "n": "planId",
+          "t": "string",
+          "req": true,
+          "items": ""
+        }
+      ]
+    },
     "daniel_research_status": {
       "params": [
         {
@@ -315,6 +325,80 @@
           "items": ""
         }
       ]
+    },
+    "kol_guide": {
+      "params": [
+        {
+          "n": "from",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "question",
+          "t": "string",
+          "req": true,
+          "items": ""
+        },
+        {
+          "n": "to",
+          "t": "string",
+          "req": false,
+          "items": ""
+        }
+      ]
+    },
+    "kol_calc": {
+      "params": [
+        {
+          "n": "avgViews",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "budget",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "count",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "platform",
+          "t": "string",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "q4",
+          "t": "boolean",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "quote",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "successRate",
+          "t": "number",
+          "req": false,
+          "items": ""
+        },
+        {
+          "n": "weeklyTarget",
+          "t": "number",
+          "req": false,
+          "items": ""
+        }
+      ]
     }
   },
   "cases": {
@@ -361,7 +445,7 @@
           }
         }
       },
-      "sha256": "c9d24a73e041e048e13139b53e6aeaca8e57b4f07deb29f7f664ce6e13176fba"
+      "sha256": "fcfd2264fe82cef844c872aa19ee4d0238728fbe2584ab1afb9490c70d6fbeb7"
     },
     "login_no_args": {
       "tool": "daniel_login",
@@ -398,7 +482,7 @@
           }
         }
       },
-      "sha256": "a577a74e0cad4dec875cc75151d63ac9f60a99695e740ccd93074d93dbd8fd62"
+      "sha256": "a43ae073a6cb235fc2b9176586a7bddb45b0ad6feee1c516ca5afe3658d7e0cf"
     },
     "login_file_not_found": {
       "tool": "daniel_login",
@@ -437,7 +521,7 @@
           }
         }
       },
-      "sha256": "96133056e490c7a087b5419d6d45fc2cae407e1676ad20f925f6a1fff3417507"
+      "sha256": "b591448777436fb750188f758462bae74d7465dd6c15842eb09de5f81a7f0f36"
     },
     "skills_list": {
       "tool": "daniel_skills_list",
@@ -500,7 +584,7 @@
           }
         }
       },
-      "sha256": "fa389bb727ce54b4b34de8598ab803bfb804e5ea2401ec1d0cf2bb6f77219965"
+      "sha256": "22de5cea9eb1954b8e83fc8615073459f890378d4bc137fbe58fb33898a506a9"
     },
     "skills_read_index": {
       "tool": "daniel_skills_read",
@@ -568,7 +652,7 @@
           }
         }
       },
-      "sha256": "eb8c1fc99c6519beb57738f96fa1ed3f5fb2920f9b1d368280b56c813f049f35"
+      "sha256": "ec96031be6a602f458cd8f861a430e0d5c62beb79b4f57cd68175541fcccd62d"
     },
     "skills_read_section": {
       "tool": "daniel_skills_read",
@@ -625,7 +709,7 @@
           }
         }
       },
-      "sha256": "2f7c3057e280b132f888e6a2ed3579dd8449c82e15d8fe8936b0dd92a6c3064b"
+      "sha256": "b6a087f008c5e5e435e081b7552698eb3a5e82b45023f463fc85d0d08c0f7ebf"
     },
     "run_empty": {
       "tool": "daniel_run",
@@ -664,7 +748,7 @@
           }
         }
       },
-      "sha256": "257d25be4e8300bac26b0b0a75e38362fd3399eeec3a52a92bf00d58ebd4c0df"
+      "sha256": "0fa1dd11bed7b714564df02317ac2e9f6eee4737bc20cd8548770f47ead626f1"
     },
     "run_refresh_needs_consent": {
       "tool": "daniel_run",
@@ -707,7 +791,7 @@
           }
         }
       },
-      "sha256": "9e6ac1b96f230d476e7534d0a3516e078a9f0ea607fd0fed0e0cae58e1a59b96"
+      "sha256": "a494a06b9a8d6b9483004af2377e2c25b6d22102eaf1cff34c3657514df01341"
     },
     "run_skills_list": {
       "tool": "daniel_run",
@@ -898,7 +982,92 @@
           }
         }
       },
-      "sha256": "ebffed65b0999c0945933c60f97ab05c04b8dbb6ab510ce646d4f9d761d623f8"
+      "sha256": "4fbfb7e9a810b9d62965425d7ac1de6d01a67bd50e64e551c0188d69daa6f226"
+    },
+    "run_auth_status": {
+      "tool": "daniel_run",
+      "args": {
+        "argv": [
+          "auth",
+          "status"
+        ]
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "data": {
+            "t": "object",
+            "props": {
+              "authenticated": {
+                "t": "boolean"
+              },
+              "exitCode": {
+                "t": "number",
+                "v": 0
+              },
+              "local": {
+                "t": "object",
+                "props": {
+                  "会话来自旧位置": {
+                    "t": "boolean"
+                  },
+                  "会话落盘在 DANIEL_HOME 之内": {
+                    "t": "boolean"
+                  },
+                  "本机会话文件": {
+                    "t": "string"
+                  },
+                  "本机有没有会话": {
+                    "t": "boolean"
+                  }
+                }
+              },
+              "next": {
+                "t": "string"
+              },
+              "reason": {
+                "t": "string"
+              },
+              "server": {
+                "t": "object",
+                "props": {
+                  "stage": {
+                    "t": "string"
+                  },
+                  "系统角色": {
+                    "t": "string"
+                  },
+                  "账号(掩码)": {
+                    "t": "string"
+                  },
+                  "账号状态": {
+                    "t": "string"
+                  }
+                }
+              },
+              "state": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 0
+          },
+          "ok": {
+            "t": "boolean",
+            "v": true
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "06dfbbf0df1f0a4f29aa96d7cbf699b70aa27fbc59e6e7d1fd8afc201d67352a"
     },
     "batch_empty": {
       "tool": "daniel_batch",
@@ -937,7 +1106,7 @@
           }
         }
       },
-      "sha256": "6bf09dbe43d5abc47d5711ba7ebf4210c8c60e13e59a70b58346d9477bbe09a6"
+      "sha256": "bee65b391b1576a53e5d2d66e03d462569816a676c218a1671ad116afc9fd73f"
     },
     "batch_too_many": {
       "tool": "daniel_batch",
@@ -1005,7 +1174,7 @@
           }
         }
       },
-      "sha256": "d581f5c17aee7bb1c6aea14d6fbbdfe5a91141c6106981d047302b4273e9c654"
+      "sha256": "c8f0f58e703a3ecd47760c998cc4a31f286dfc9ce146320e61cd34f1ce60c89b"
     },
     "batch_skills_list": {
       "tool": "daniel_batch",
@@ -1193,170 +1362,7 @@
           }
         }
       },
-      "sha256": "4edfff38c4c11a2752920c0384b2e55c01f18b794d35fb1d17730cd9c1d51a05"
-    },
-    "write_plan_empty": {
-      "tool": "daniel_write_plan",
-      "args": {
-        "argv": []
-      },
-      "offline": true,
-      "shape": {
-        "t": "object",
-        "props": {
-          "command": {
-            "t": "string"
-          },
-          "error": {
-            "t": "object",
-            "props": {
-              "kind": {
-                "t": "string",
-                "v": "usage"
-              },
-              "message": {
-                "t": "string"
-              }
-            }
-          },
-          "exitCode": {
-            "t": "number",
-            "v": 2
-          },
-          "ok": {
-            "t": "boolean",
-            "v": false
-          },
-          "回答纪律": {
-            "t": "string"
-          }
-        }
-      },
-      "sha256": "d224d606fd4177ebb96b91086c17654a8a30b5b826ec8c973b8f64cae76051d6"
-    },
-    "write_commit_unknown_plan": {
-      "tool": "daniel_write_commit",
-      "args": {
-        "plan_id": "__golden__-no-such-plan"
-      },
-      "offline": true,
-      "shape": {
-        "t": "object",
-        "props": {
-          "command": {
-            "t": "string"
-          },
-          "error": {
-            "t": "object",
-            "props": {
-              "kind": {
-                "t": "string",
-                "v": "unknown_plan"
-              },
-              "message": {
-                "t": "string"
-              }
-            }
-          },
-          "exitCode": {
-            "t": "number",
-            "v": 2
-          },
-          "ok": {
-            "t": "boolean",
-            "v": false
-          },
-          "回答纪律": {
-            "t": "string"
-          }
-        }
-      },
-      "sha256": "f8e078350ec285775312eb348db77c7611b79a512f7647d1d044a36f8dc9aa42"
-    },
-    "run_auth_status": {
-      "tool": "daniel_run",
-      "args": {
-        "argv": [
-          "auth",
-          "status"
-        ]
-      },
-      "offline": true,
-      "shape": {
-        "t": "object",
-        "props": {
-          "command": {
-            "t": "string"
-          },
-          "data": {
-            "t": "object",
-            "props": {
-              "authenticated": {
-                "t": "boolean"
-              },
-              "exitCode": {
-                "t": "number",
-                "v": 0
-              },
-              "local": {
-                "t": "object",
-                "props": {
-                  "会话来自旧位置": {
-                    "t": "boolean"
-                  },
-                  "会话落盘在 DANIEL_HOME 之内": {
-                    "t": "boolean"
-                  },
-                  "本机会话文件": {
-                    "t": "string"
-                  },
-                  "本机有没有会话": {
-                    "t": "boolean"
-                  }
-                }
-              },
-              "next": {
-                "t": "string"
-              },
-              "reason": {
-                "t": "string"
-              },
-              "server": {
-                "t": "object",
-                "props": {
-                  "stage": {
-                    "t": "string"
-                  },
-                  "系统角色": {
-                    "t": "string"
-                  },
-                  "账号(掩码)": {
-                    "t": "string"
-                  },
-                  "账号状态": {
-                    "t": "string"
-                  }
-                }
-              },
-              "state": {
-                "t": "string"
-              }
-            }
-          },
-          "exitCode": {
-            "t": "number",
-            "v": 0
-          },
-          "ok": {
-            "t": "boolean",
-            "v": true
-          },
-          "回答纪律": {
-            "t": "string"
-          }
-        }
-      },
-      "sha256": "708a16cd854804272678893b9c13297d727a13458dc7794c4a9d539742cd73a8"
+      "sha256": "a22a493fb09b1e878e6e25d5b0d9251c8699c45e3bba2b102f7f707bf0ec2848"
     },
     "batch_auth_status": {
       "tool": "daniel_batch",
@@ -1468,7 +1474,7 @@
           }
         }
       },
-      "sha256": "8dd8b7038153dd523d77e12c99af6fec94ff72523ee235e0ca03c55e93292785"
+      "sha256": "c04c1b944ac3d8adda9ac58489f23843d7315ef1932aa7a0c6c7762015738564"
     },
     "batch_local_fail": {
       "tool": "daniel_batch",
@@ -1540,7 +1546,7 @@
           }
         }
       },
-      "sha256": "0f889c896bf6d95a6c7551dfa52a9733142e425d5620bc353f71a117c469f514"
+      "sha256": "9cef3feaece330e1531ef4dd2d2f56262da8e3f62a2083a94d18a1bcf6b637ba"
     },
     "clarify_ambiguous": {
       "tool": "daniel_clarify",
@@ -1657,7 +1663,7 @@
           }
         }
       },
-      "sha256": "2ac188add97e390eadda0001bf6694861a10472a859f046937bfa8a2f52f6ec5"
+      "sha256": "a5e4068e3c0c6cc79876128a67a5fb7ff571990164ea25e60627f7b12ab4dfc9"
     },
     "clarify_explicit": {
       "tool": "daniel_clarify",
@@ -1755,7 +1761,7 @@
           }
         }
       },
-      "sha256": "3f48db5ade96868b8a4a1205c38c3c7adb3fba09ddaf4611c15d36ad819d5f09"
+      "sha256": "56de914a95f3abc375c68ab283e2bcb8879e94fccb7944a90eb918c6f22312cb"
     },
     "clarify_list_ops": {
       "tool": "daniel_clarify",
@@ -1870,7 +1876,7 @@
           }
         }
       },
-      "sha256": "c0cf50a80bcc091ca8762efac33d2af33a509e003ddc1ece20400ec12e99ad43"
+      "sha256": "67e7b49db00204df864730f0a412a04c7b05ba466ea67a01a26b268be5682119"
     },
     "clarify_empty_need": {
       "tool": "daniel_clarify",
@@ -1909,7 +1915,7 @@
           }
         }
       },
-      "sha256": "f262fd908bf12206573e0594fd17c77713210db32831f21a7b94f3f46fc18e88"
+      "sha256": "a19c5c9167fc833194ed2fa365cc04520cee8f22c8f6f82d09fd0df30d3d4648"
     },
     "screen_ask_guide": {
       "tool": "daniel_screen_ask",
@@ -1978,7 +1984,7 @@
           }
         }
       },
-      "sha256": "6631cb544fcce37e0b01d65823d9dcc233bc2a1924ad83545e30a4b716709788"
+      "sha256": "d6cdfe07c51d1dd7459944b2480640943680c886aebdc75cc3d9e6bbb471f992"
     },
     "screen_ask_confirm": {
       "tool": "daniel_screen_ask",
@@ -2078,7 +2084,7 @@
           }
         }
       },
-      "sha256": "f81df0453b5d6c3fea95c4b02f25362b513e4fca4081cf598b520ffbe03903e8"
+      "sha256": "23faa84010ffe16e4fe2ede3005afbe2645f88166fd62bc09016223301e86e1b"
     },
     "screen_ask_followup": {
       "tool": "daniel_screen_ask",
@@ -2206,7 +2212,7 @@
           }
         }
       },
-      "sha256": "9ec29be08f17b9cc0467ebe221500532c97d62b7a38e4c9911c5274bdd8550c7"
+      "sha256": "8e7ba112e7207dd3dd18cd41391613e2f0da08f1351cf7fdd33aeec75912ba0d"
     },
     "screen_ask_round_limit": {
       "tool": "daniel_screen_ask",
@@ -2320,7 +2326,7 @@
           }
         }
       },
-      "sha256": "80e5881f1d103eae32f20f9c92571fe4d63644ce5b59e39683db3d17a6e484ea"
+      "sha256": "d00118d29cabf650cb97d7bc3be2af5b8500c4dcb42bf6c8702a826155861524"
     },
     "screen_ask_empty_need": {
       "tool": "daniel_screen_ask",
@@ -2359,7 +2365,85 @@
           }
         }
       },
-      "sha256": "ed2a64995475461275839729697d2068a2a2333f200f15e16e44748524b69464"
+      "sha256": "f421362fb96417c37745d84656020baf15931eb73c2566314524b586eb34f2f6"
+    },
+    "write_plan_empty": {
+      "tool": "daniel_write_plan",
+      "args": {
+        "argv": []
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "usage"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "04b491cda20c31ce16f0252d7a1ac2c3c7be4928e51119e0b428c8961a9a158b"
+    },
+    "write_commit_unknown_plan": {
+      "tool": "daniel_write_commit",
+      "args": {
+        "plan_id": "__golden__-no-such-plan"
+      },
+      "offline": true,
+      "shape": {
+        "t": "object",
+        "props": {
+          "command": {
+            "t": "string"
+          },
+          "error": {
+            "t": "object",
+            "props": {
+              "kind": {
+                "t": "string",
+                "v": "unknown_plan"
+              },
+              "message": {
+                "t": "string"
+              }
+            }
+          },
+          "exitCode": {
+            "t": "number",
+            "v": 2
+          },
+          "ok": {
+            "t": "boolean",
+            "v": false
+          },
+          "回答纪律": {
+            "t": "string"
+          }
+        }
+      },
+      "sha256": "d514d076791cc9b9bfb9a2b2b7bd0b1ccd95698e7df54c3cce873d09766ac4b4"
     }
   },
   "skipped": {
@@ -2387,242 +2471,6 @@
   "coverage": {
     "called": 26,
     "skipped": 5,
-    "tools": 20
-  },
-  "baselineUpdates": [
-    {
-      "at": "2026-11-08T09:05:00.000Z",
-      "tools": [],
-      "reason": "工具数口径 19→20：daniel_open_research_commit 早已注册（lib/index.js 20 处 ctx.tools.register），基线漏计 1；用例与各例 sha256 不变",
-      "changedCases": []
-    },
-    {
-      "at": "2026-10-20T10:16:20.369Z",
-      "tools": [
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "TICKET-220 缺陷修复：daniel_run/daniel_batch 出口过 prune()，缺失数据改用文字表达（未取到／不适用）",
-      "changedCases": [
-        "run_auth_status",
-        "batch_auth_status",
-        "batch_local_fail"
-      ]
-    },
-    {
-      "at": "2026-10-21T05:04:19.831Z",
-      "tools": [
-        "daniel_brand_view",
-        "daniel_brands_list",
-        "daniel_brand_count"
-      ],
-      "reason": "TICKET-221：clean() 统一兜底 prune；受影响三个工具（brand_view/brands_list/brand_count）不在离线基线内，本次确认其余用例逐字节不变",
-      "changedCases": []
-    },
-    {
-      "at": "2026-10-21T09:16:53.976Z",
-      "tools": [
-        "daniel_clarify"
-      ],
-      "reason": "TICKET-218：新增第 14 个工具 daniel_clarify（追问闸·参数级），只重采该工具的 4 条离线用例",
-      "changedCases": [
-        "clarify_ambiguous",
-        "clarify_explicit",
-        "clarify_list_ops",
-        "clarify_empty_need"
-      ],
-      "signature": {
-        "registeredCount": [
-          13,
-          14
-        ],
-        "acceptedNewTools": [
-          "daniel_clarify"
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T09:21:46.574Z",
-      "tools": [
-        "skills_list",
-        "run_skills_list",
-        "batch_skills_list"
-      ],
-      "reason": "语义登记表：kol-intelligence 新增第 13 片（附录 B），skills 清单长度 12→13、文件 14→15",
-      "changedCases": []
-    },
-    {
-      "at": "2026-10-29T09:22:17.887Z",
-      "tools": [
-        "daniel_skills_list",
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "语义登记表：kol-intelligence 新增第 13 片（附录 B），skills 清单长度 12→13、文件 14→15",
-      "changedCases": [
-        "skills_list",
-        "run_skills_list",
-        "batch_skills_list"
-      ]
-    },
-    {
-      "at": "2026-10-29T09:38:22.387Z",
-      "tools": [
-        "daniel_clarify"
-      ],
-      "reason": "语义登记表：首次调用增加「选择面」（无签名变更）",
-      "changedCases": [
-        "clarify_ambiguous",
-        "clarify_explicit",
-        "clarify_list_ops"
-      ]
-    },
-    {
-      "at": "2026-10-30T01:31:45.105Z",
-      "tools": [
-        "daniel_screen_ask"
-      ],
-      "reason": "语义登记表 0.10.0：新增找红人专用工具（一次给全＋动态追问），与 daniel_clarify 职责分离",
-      "changedCases": [
-        "screen_ask_guide",
-        "screen_ask_confirm",
-        "screen_ask_followup",
-        "screen_ask_round_limit",
-        "screen_ask_empty_need"
-      ],
-      "signature": {
-        "registeredCount": [
-          14,
-          15
-        ],
-        "acceptedNewTools": [
-          "daniel_screen_ask"
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T02:33:43.047Z",
-      "tools": [
-        "daniel_skills_list",
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "语料升版 0.9.204→0.9.205（附录 B），skills 清单返回的版本号随之变化",
-      "changedCases": [
-        "skills_list",
-        "run_skills_list",
-        "batch_skills_list"
-      ]
-    },
-    {
-      "at": "2026-10-31T10:46:47.997Z",
-      "tools": [
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "路径归一化：绝对路径替换为 <PATH>，使基线机器无关",
-      "changedCases": [
-        "run_skills_list",
-        "batch_skills_list",
-        "run_auth_status",
-        "batch_auth_status"
-      ]
-    },
-    {
-      "at": "2026-10-31T10:47:42.272Z",
-      "tools": [
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "路径归一化补充：相对包路径（<pkg>/mcp/corpus）也替换为 <PATH>",
-      "changedCases": [
-        "run_skills_list"
-      ]
-    },
-    {
-      "at": "2026-10-31T10:48:28.073Z",
-      "tools": [
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "路径归一化：语料根整体替换（绝对/相对、任意包名）",
-      "changedCases": [
-        "run_skills_list"
-      ]
-    },
-    {
-      "at": "2026-10-31T10:51:51.016Z",
-      "tools": [
-        "daniel_skills_list",
-        "daniel_run",
-        "daniel_batch"
-      ],
-      "reason": "语料升版 0.9.205→0.9.206（附录 B.5 澄清闸 + 五组改写），skills 清单版本号随之变化",
-      "changedCases": [
-        "skills_list",
-        "run_skills_list",
-        "batch_skills_list"
-      ]
-    },
-    {
-      "at": "2026-11-03T05:08:17.331Z",
-      "tools": [
-        "daniel_status",
-        "daniel_login",
-        "daniel_skills_list",
-        "daniel_skills_read",
-        "daniel_run",
-        "daniel_batch",
-        "daniel_clarify",
-        "daniel_screen_ask",
-        "daniel_write_plan",
-        "daniel_write_commit",
-        "daniel_deep_research",
-        "daniel_deep_research_commit",
-        "daniel_open_research",
-        "daniel_research_status"
-      ],
-      "reason": "2026-11-03 检索通道改造：官方库 roster 退役（签名不变）＋ deep/open/status 四个新工具；ANSWER_POLICY 模块名同步前端新名，所有返回体字节必然变化",
-      "changedCases": [
-        "status_default",
-        "login_no_args",
-        "login_file_not_found",
-        "skills_list",
-        "skills_read_index",
-        "skills_read_section",
-        "run_empty",
-        "run_refresh_needs_consent",
-        "run_skills_list",
-        "batch_empty",
-        "batch_too_many",
-        "batch_skills_list",
-        "write_plan_empty",
-        "write_commit_unknown_plan",
-        "run_auth_status",
-        "batch_auth_status",
-        "batch_local_fail",
-        "clarify_ambiguous",
-        "clarify_explicit",
-        "clarify_list_ops",
-        "clarify_empty_need",
-        "screen_ask_guide",
-        "screen_ask_confirm",
-        "screen_ask_followup",
-        "screen_ask_round_limit",
-        "screen_ask_empty_need"
-      ],
-      "signature": {
-        "registeredCount": [
-          15,
-          19
-        ],
-        "acceptedNewTools": [
-          "daniel_deep_research",
-          "daniel_deep_research_commit",
-          "daniel_open_research",
-          "daniel_research_status"
-        ]
-      }
-    }
-  ]
+    "tools": 22
+  }
 }

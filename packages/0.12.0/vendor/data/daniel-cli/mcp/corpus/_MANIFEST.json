@@ -1,0 +1,218 @@
+{
+ "manifestVersion": "2.0",
+ "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）",
+ "generated_at": "2026-11-09T18:25:53+0800",
+ "已脱敏": false,
+ "脱敏说明": "当前口径（用户 2026-10-15 裁决）：内部推广阶段默认全部语料通过、不做脱敏；范围清单见 **飞书《测试与结论》第四节 TC-09 模块**",
+ "脱敏工具": null,
+ "corpus_version": "0.9.207",
+ "source": "docs/marketing/skills/kol-intelligence.md",
+ "source_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+ "source_lines": 7524,
+ "source_bundles": ".agents/skills",
+ "source_splitter": "docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py",
+ "source_doc": "docs/marketing/skills/kol-intelligence.md",
+ "bundles": {
+  "kol-intelligence": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-intelligence",
+   "source_bundle_sha256": "f81ead1626413928ea8135d303cef54919ab355dd33e00bb612c1653eedc6618",
+   "bundle_sha256": "f81ead1626413928ea8135d303cef54919ab355dd33e00bb612c1653eedc6618",
+   "bytes": 261621,
+   "files": 15,
+   "slices": 13,
+   "files_sha256": {
+    "SKILL.md": "19b82bc736ad0ca77b9d9d96637d27773d0add04d893c10d94ed2abe0f76bf57",
+    "_CORPUS.json": "bd26c2974250c36dd1c0634080853050d5bad479c9d84515e1510740afe494c3",
+    "references/00-header.md": "ab3ebc17c687cc81fa0ab8c86de0811ac8e300e2ba0e5d58396e30f11019ab8c",
+    "references/01-user-first-principle.md": "2b61a9c0efe41c0b7ee481284920f9cd18af342571230813bce5568247ba87f3",
+    "references/02-capability-map.md": "f611935b500baea7fb4b8856f404f865b99d052c295851d891add7eda98a155d",
+    "references/03-data-redlines.md": "dc7aa86965b1157a4186acdcaad9859fcf2a43540fd04d6c11b804c3b879cd6b",
+    "references/04-preflight-checklist.md": "e91aa5136e9b6ec21126ef200d8efd4c012bd4d32a27b8885c55d16388ec0eba",
+    "references/05-retro-archive.md": "0b3f52a62eb005e6001987df6dfec48fe248e5536c108e3c7f95e68839184e65",
+    "references/06-editing-discipline.md": "59fb4fd144fd3b8e74626b97ef28023257312d5a0746436a9b4db3dac4c066f5",
+    "references/07-routing.md": "bf97c6ba8efe404270c62bb1932acbce53cb5708e6d4a3b3abe733da3f2c6fad",
+    "references/08-hygiene.md": "9e09a0c7904885a237cb93cc9f3d75e361dff221bc7fe79cd1110b8edd957b37",
+    "references/09-outward-quality.md": "e31c21ac660475765850238078bae0058bdda94dc6fa85456327411309531de9",
+    "references/10-count-consistency.md": "b892271c59ad46d803a08cc0be62d8c808f06bd6e9da0a53e3e13a1bd53645eb",
+    "references/11-appendix-a.md": "7a662d7f28065d3d03c81781ba7fa45a3cb69644cddec5d19f4360b039f9fdc1",
+    "references/12-ontology-registry.md": "0c5e44e2c054ceea9a5749279e07d6600442e185b75fb42734d1362cbe32efc8"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-discovery": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-discovery",
+   "source_bundle_sha256": "26184c445d84f1d0891f96dcc0bf0879b2ddcfe273ceee01b636b79d863ee6bd",
+   "bundle_sha256": "26184c445d84f1d0891f96dcc0bf0879b2ddcfe273ceee01b636b79d863ee6bd",
+   "bytes": 481715,
+   "files": 3,
+   "slices": 1,
+   "files_sha256": {
+    "SKILL.md": "4893354ade523ff65f9ff3c055e70468630ac17bcf261ff4c1731f62fe6b3705",
+    "_CORPUS.json": "bedb93fcd278bea6ced89fbcf9c89e7f4a3470068d1d8c662f5c3d069e504b0d",
+    "references/10-discovery-steps.md": "6121f4b8ab87394831105bb68c0831728af76f45f0f48aa59951013142096875"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-screening": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-screening",
+   "source_bundle_sha256": "1d63948fea9600fb62e1aa4bca42eae076639a2182dc6192f9c7c50ccf028554",
+   "bundle_sha256": "1d63948fea9600fb62e1aa4bca42eae076639a2182dc6192f9c7c50ccf028554",
+   "bytes": 9253,
+   "files": 3,
+   "slices": 1,
+   "files_sha256": {
+    "SKILL.md": "a48bdfc47138b0662e686e575cebe465985efa9f35d3afd96da181911da55ba2",
+    "_CORPUS.json": "6cae5a045ac66a3f848b70b52c0982d2c8c5f559b5e6d82f8d454abad0247819",
+    "references/20-due-diligence.md": "66645ec1a28ce364ca10bb4571abfd3f217107ecdbbe37760a8932a19b9f19bb"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-outreach": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-outreach",
+   "source_bundle_sha256": "c3b170649244fc2be8f8274d30f96f9f16af1490da4326396f840d4c7691d6f1",
+   "bundle_sha256": "c3b170649244fc2be8f8274d30f96f9f16af1490da4326396f840d4c7691d6f1",
+   "bytes": 163888,
+   "files": 3,
+   "slices": 1,
+   "files_sha256": {
+    "SKILL.md": "ee232b1c0d781d276d3ced7bfbb3848af132038460177df9948619c52f0f6ebd",
+    "_CORPUS.json": "d81547430a5af7e252633a9895fa1473bc1edae42d00d6e8ec752bab524c0238",
+    "references/30-outreach.md": "ecbeda30e776d4a6f7efbbfa922917fe10980f5e11477036150bf8305dd65056"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-negotiation": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-negotiation",
+   "source_bundle_sha256": "237b692b485724b0c13ba7358a1e7ac027f8387cd867e62270b7a15f0f911040",
+   "bundle_sha256": "237b692b485724b0c13ba7358a1e7ac027f8387cd867e62270b7a15f0f911040",
+   "bytes": 103482,
+   "files": 4,
+   "slices": 2,
+   "files_sha256": {
+    "SKILL.md": "e65b3e28c1cda3339c7e596edb509d6f38651788866cd28f8ad448bea76bc5cc",
+    "_CORPUS.json": "fdf2e134216cb19a33881d236499d67917dfb2082b74190a5531d65371ad35a2",
+    "references/40-negotiation.md": "3365fcea4f42430597257581a501828e44c73d316bc00752265d55915c7a318b",
+    "references/41-four-tables.md": "b12c3feed10251ec132bb922230769b639a553497db5370645267ea5c64c936c"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-contract": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-contract",
+   "source_bundle_sha256": "2d8c988e539d2f239d17b54f2c4eec6010ebc33e775671bd0b97ee2fd32bfb0e",
+   "bundle_sha256": "2d8c988e539d2f239d17b54f2c4eec6010ebc33e775671bd0b97ee2fd32bfb0e",
+   "bytes": 86815,
+   "files": 3,
+   "slices": 1,
+   "files_sha256": {
+    "SKILL.md": "68b7857e9b16c7f0bea2afcff6dfa074bec149f2cc6989b88ad32b610f306720",
+    "_CORPUS.json": "a4e17d2a31a7d88ef0ca74b47ecb76384717944544cf50dfb32323aaee4db073",
+    "references/50-contract.md": "c833274eac86e2c5415ada68f6b89cdedfb268b208bac46d65b2ec376115c00a"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-daniel-api": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-daniel-api",
+   "source_bundle_sha256": "b4af619014c729882cbc6597bec19f18ef9b75a48cfb03cf990290e967284b52",
+   "bundle_sha256": "b4af619014c729882cbc6597bec19f18ef9b75a48cfb03cf990290e967284b52",
+   "bytes": 169360,
+   "files": 5,
+   "slices": 3,
+   "files_sha256": {
+    "SKILL.md": "019236f0153ca4b715915e2840f4fa9dcdd963b79db9ee47a9c6a79a193a5635",
+    "_CORPUS.json": "a947a26fb768bfc5cb52013e7f284a7d43ca6dfaa20079bfc5bb9728003418cd",
+    "references/60-data-layer.md": "77a3e51476804e26248ae3ed54fc4d111191629a6da5960ebaf9ac62e4848ccd",
+    "references/61-creator-tracker.md": "de1ed60887502395071548c3eb4b37ee4db82d4849673c04bae39ad46b6ebbd3",
+    "references/62-full-chain-search.md": "af13abeecd8257c3b458c3b462abe812e7fdcd65f6e6bc5599fd642baed1e3ed"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  },
+  "kol-execution-sov": {
+   "corpus_version": "0.9.207",
+   "source_doc": "docs/marketing/skills/kol-intelligence.md",
+   "source_doc_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+   "source_doc_lines": 7524,
+   "source_bundle": ".agents/skills/kol-execution-sov",
+   "source_bundle_sha256": "09de7717994cf08f9619f63688a0a0e7c2ba880872aa7a2fcf9d2fef0bd80dec",
+   "bundle_sha256": "09de7717994cf08f9619f63688a0a0e7c2ba880872aa7a2fcf9d2fef0bd80dec",
+   "bytes": 36569,
+   "files": 5,
+   "slices": 3,
+   "files_sha256": {
+    "SKILL.md": "63f838c5582efb4ae1303b96b1109a3bed48a8081c5fe936efc9c025f534319d",
+    "_CORPUS.json": "28d9a51da82666d8ba59550064323fd1f331844efe82c9e1f81d44432d4397e2",
+    "references/70-execution.md": "9fc088a27bd4f959ac36d5af3f0fd92eb075fe98807fe43b412cbc9323306c12",
+    "references/71-sov.md": "9d39e151fce5502854d14507383700bb96803c930a63f222a6c2ca2357f8d34e",
+    "references/72-trend-watch.md": "d26bbbbead8d075e344a5d92cdbf7f63e29253214aff88f5cc6b21f4293cb768"
+   },
+   "generated_at": "2026-11-09T18:25:53+0800",
+   "generated_by": "TICKET-148 语料束切分器（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）＋ TICKET-159 随包分发（mcp/check_corpus_sync.py）"
+  }
+ },
+ "bundleCount": 8,
+ "total_bytes": 1312703,
+ "total_files": 41,
+ "total_slices": 25,
+ "digest_rule": "整束 sha256 ＝ 对「相对路径\\0文件sha256\\n」按路径排序后串联求 sha256",
+ "gateStages": {
+  "段一": "包内 == 源束（逐字）。判据条件：`已脱敏 == false`。用于证明**复制无损**。",
+  "段二": "包内 == 源束经 `脱敏工具` 脱敏后的结果（同一份工具现场重算）。判据条件：`已脱敏 == true` 且 `脱敏工具` 已填写。TICKET-164 落地后**段二替换段一**。",
+  "为什么两段": "脱敏之后源束与分发版**必然不相等**；把门禁写成只有「必须相等」一种形态，164 一落地就会假红。",
+  "顺序": "导出 → 脱敏 → 算分发版哈希 → 漂移校验（**不可颠倒**：先脱敏后算哈希，清单里记的才是分发版的指纹）。"
+ },
+ "resync": "源文件更新后：① 重切源束（docs/product/daniel-copilot/_impl/TICKET-148-语料束切分器.py）② python3 data/daniel-cli/mcp/check_corpus_sync.py --sync ③ 【脱敏步骤位：TICKET-164 在此把包内语料脱敏，然后重跑 --write-manifest 把分发版哈希写回清单】④ python3 data/daniel-cli/mcp/check_corpus_sync.py（须绿）",
+ "order": [
+  "kol-intelligence",
+  "kol-discovery",
+  "kol-screening",
+  "kol-outreach",
+  "kol-negotiation",
+  "kol-contract",
+  "kol-daniel-api",
+  "kol-execution-sov"
+ ],
+ "domainLabels": {
+  "kol-intelligence": "总纲与路由",
+  "kol-discovery": "阶段 1 · 发现",
+  "kol-screening": "阶段 2 · 背调",
+  "kol-outreach": "阶段 3 · 外联",
+  "kol-negotiation": "阶段 4 · 谈判",
+  "kol-contract": "合同出具与返工",
+  "kol-daniel-api": "Daniel 数据层",
+  "kol-execution-sov": "阶段 5–7 · 执行／SOV／热点"
+ }
+}

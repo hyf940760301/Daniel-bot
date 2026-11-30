@@ -1,0 +1,8 @@
+{
+  "_note": "测试夹具：数值来自母本，不进包",
+  "cpm": {
+    "youtube": { "normal": 70, "q4": 90 },
+    "instagram": { "normal": 30, "q4": 50 },
+    "tiktok": { "normal": 30, "q4": 50 }
+  }
+}

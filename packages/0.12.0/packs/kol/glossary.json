@@ -1,0 +1,768 @@
+{
+  "schema": "daniel.glossary.v1",
+  "更新日期": "2026-11-22",
+  "用途": "Daniel 中英对照表：模块层（中文名↔命令名↔英文名）与字段层（中文名↔系统字段名）。工具、提示词与测试共用这一份，禁止在别处另抄一份。",
+  "词表来源": [
+    "vendor/data/daniel-cli/daniel_cli/schema.py（CLI 模块/子命令的系统中文名与 returns）",
+    "vendor/.kol-tools/daniel_sov.py（exposureSov／seoSov 路由与字段，逐字）",
+    "vendor/.kol-tools/daniel_intel.py（actionCenter 路由与入参键，逐字）",
+    "vendor/data/daniel-cli/daniel_cli/commands/mod_mentions.py（_CHART_BLOCKS 等业务字段名）",
+    "docs/marketing/kol/_daniel-integration/03-intel-core.md（actionCenter 实测返回形状）",
+    "docs/marketing/kol/_daniel-integration/04-sov.md（seoSov／exposureSov 实测返回形状）",
+    "vendor/data/daniel-cli/mcp/corpus/kol-execution-sov/references/71-sov.md（提及口径的 SOV 定义）"
+  ],
+  "modules": {
+    "seo_sov": {
+      "中文名": null,
+      "中文名来源": null,
+      "中文名缺失": true,
+      "中文说明": "SEO 声量份额（搜索排名口径）",
+      "英文名": "SEO SOV",
+      "命令名": "daniel sov seo-weeks / seo-heatmap / seo-keyword",
+      "系统字段": "seoSov.listWeeks / getHeatmap / getKeywordDetail",
+      "别名": ["SEO 份额", "搜索声量", "关键词排名", "搜索排名"],
+      "能回答": [
+        "某周各关键词下各品牌的最佳排名（bestRank）",
+        "单个关键词的排名明细：排名、品牌归属、播放量、视频标题、频道名、新进/掉出",
+        "有哪些周快照（weekOf）与关键词覆盖数"
+      ],
+      "不能回答": [
+        "搜索量（系统没有该字段）",
+        "播放份额（那是曝光口径）",
+        "情感",
+        "月度趋势（只有按周的周快照）"
+      ],
+      "源码字段": [
+        "weekOf", "totalKeywords", "keywordsWithPresence", "createdAt",
+        "keywords", "brands", "heatmap", "bestRank", "videoTitle", "viewCount",
+        "rank", "brandAttribution", "isNew", "disappeared", "publishedAt",
+        "configurationState", "refreshRequired", "latestTaskStatus"
+      ],
+      "实测补充字段": [
+        { "字段": "videoId", "依据": "04-sov.md §3.2 getHeatmap：heatmap{keyword:{brand:{bestRank,videoTitle,videoId,viewCount}}}" },
+        { "字段": "channelTitle", "依据": "04-sov.md §3.2 getKeywordDetail：{…channelId,channelTitle,viewCount,publishedAt…}" }
+      ]
+    },
+    "exposure_sov": {
+      "中文名": "声量份额",
+      "中文名来源": "vendor/data/daniel-cli/daniel_cli/schema.py:674（模块 sov 的标题；系统没有把「曝光」二字写进中文名）",
+      "中文名缺失": false,
+      "中文说明": "曝光声量份额（视频播放口径）",
+      "英文名": "Exposure SOV",
+      "命令名": "daniel sov overview / brand-videos",
+      "系统字段": "exposureSov.getSummary / getBrandVideos；dashboard.getSovOverview",
+      "别名": ["曝光份额", "播放份额", "SOV 总览", "声量份额总览"],
+      "能回答": [
+        "各品牌的播放量（viewCount/totalViews）、视频数（videoCount）与份额（share）",
+        "品牌被收录的视频明细：标题、播放量、发布时间、是否付费",
+        "观测样本与新兴内容（条数、播放量）"
+      ],
+      "不能回答": [
+        "关键词排名（那是 SEO 口径）",
+        "搜索量（系统没有该字段）",
+        "情感",
+        "月度趋势（接口按统计窗口汇总，没有月度序列）"
+      ],
+      "源码字段": [
+        "lastUpdated", "configurationState", "refreshRequired", "refreshInProgress",
+        "latestTask", "lastTaskError", "observedVideoCount", "observedTotalViews",
+        "attributedTotalViews", "brands", "brand", "totalViews", "exclusiveCount",
+        "paidPercent", "emergingContent", "videoCount", "share", "name",
+        "totalVideos", "availableBrands", "viewCount", "videoTitle", "publishedAt",
+        "isPaid"
+      ],
+      "实测补充字段": []
+    },
+    "action_center": {
+      "中文名": "内容情报",
+      "中文名来源": "vendor/data/daniel-cli/daniel_cli/schema.py:647（模块 intel 的标题）；接口前缀是 actionCenter，业务口语叫「行动中心」",
+      "中文名缺失": false,
+      "中文说明": "行动中心（待办动作/关键词/选题/内容审核单）",
+      "英文名": "Action Center",
+      "命令名": "daniel intel actions / keywords / topics / reviews",
+      "系统字段": "actionCenter.actions.list / keywords.listKeywords / topics.list / reviews.list",
+      "别名": ["行动中心", "待办", "intel", "内容情报"],
+      "能回答": [
+        "系统建议做什么：动作类型、标题、依据、建议做法、证据、状态",
+        "品牌正在追踪的关键词：来源、启用状态、上限与余量",
+        "选题：标题、主要关键词、支撑词、摘要",
+        "内容审核单列表"
+      ],
+      "不能回答": [
+        "情感（系统没有 sentiment 字段）",
+        "播放量与视频数（那是曝光口径）",
+        "份额（share）",
+        "关键词排名与搜索量（那是 SEO 口径）",
+        "月度趋势"
+      ],
+      "源码字段": [
+        "keywords", "activeCount", "limit", "remaining", "topics", "reviews",
+        "title", "summary", "evidence", "status", "primaryKeyword", "topicKey",
+        "id", "keyword", "source"
+      ],
+      "实测补充字段": [
+        { "字段": "actionType", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 actionType∈{competitive_response,content_brief,creator_activation,trend_response}" },
+        { "字段": "rationale", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 rationale" },
+        { "字段": "guidance", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 guidance" },
+        { "字段": "priorityScore", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 priorityScore" },
+        { "字段": "confidence", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 confidence" },
+        { "字段": "feasibility", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 feasibility" },
+        { "字段": "impact", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 impact" },
+        { "字段": "cooldownUntil", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 cooldownUntil" },
+        { "字段": "createdAt", "依据": "03-intel-core.md §3 actionCenter.actions.list：action 键含 createdAt/updatedAt" },
+        { "字段": "normalizedKeyword", "依据": "03-intel-core.md §3 actionCenter.keywords.listKeywords：元素含 {id,brandId,categoryProfileId,country,keyword,normalizedKeyword,source,status}" },
+        { "字段": "source", "依据": "03-intel-core.md §3 actionCenter.keywords.listKeywords：source∈{default,custom}" }
+      ]
+    },
+    "brand_mentions": {
+      "中文名": "品牌提及",
+      "中文名来源": "vendor/data/daniel-cli/daniel_cli/schema.py:512（模块 mentions 的标题）",
+      "中文名缺失": false,
+      "中文说明": "品牌提及（提及任务、分布图、频道与逐条提及）",
+      "英文名": "Brand Mentions",
+      "命令名": "daniel mentions jobs / chart / top-channels / results / evidence / export",
+      "系统字段": "brandMentions.*",
+      "别名": ["提及", "舆情", "口碑"],
+      "能回答": [
+        "提及任务的月度视频数（monthlyTrend）与分布（表现/真实性/视频类型/推广建议）",
+        "头部频道与逐条提及明细：播放量、订阅数、综合分、相关性"
+      ],
+      "不能回答": [
+        "搜索排名（rank/bestRank）与搜索量（searchVolume）",
+        "播放份额（share）",
+        "情感（sentiment）：SOV 口径要求份额与情感同读，系统没有该字段"
+      ],
+      "源码字段": [
+        "monthlyTrend", "month", "count", "avgViews", "avgComposite",
+        "performanceDist", "authDist", "videoTypeDist", "promotionDist",
+        "views", "subscribers", "compositeScore", "relevance", "isOfficial"
+      ],
+      "实测补充字段": []
+    },
+    "sov_mentions": {
+      "中文名": "声量份额（提及口径）",
+      "中文名来源": "vendor/data/daniel-cli/mcp/corpus/kol-execution-sov/references/71-sov.md §7「SOV 口径与执行」",
+      "中文名缺失": false,
+      "中文说明": "提及口径的声量份额：品牌提及 ÷（自身+竞争集）提及 × 100",
+      "英文名": "Share of Voice (mention-based)",
+      "命令名": "（没有系统命令：按语料 §7 用系统提及数据自算）",
+      "系统字段": "（无单一接口；数据来自 brandMentions.* 的逐条提及）",
+      "别名": ["SOV", "提及份额", "声量"],
+      "能回答": [
+        "固定竞争集内的提及份额（需先声明竞争集/关键词/时间窗）"
+      ],
+      "不能回答": [
+        "直接返回一个现成份额数字（系统没有该接口，必须按语料自算并声明口径）"
+      ],
+      "源码字段": [],
+      "实测补充字段": []
+    }
+  },
+  "fields": [
+    {
+      "中文名": "播放量（观看数）",
+      "英文名": "viewCount",
+      "同义字段": ["views", "totalViews"],
+      "口径": ["exposure_sov", "seo_sov", "brand_mentions"],
+      "系统是否提供": true,
+      "引用写法": "播放量（系统字段：viewCount）",
+      "依据": "daniel_sov.py cmd_brand_videos/getKeywordDetail；mod_mentions.py _EXPORT_FIELDS(views)"
+    },
+    {
+      "中文名": "视频数",
+      "英文名": "videoCount",
+      "同义字段": ["observedVideoCount", "totalVideos"],
+      "口径": ["exposure_sov", "brand_mentions"],
+      "系统是否提供": true,
+      "引用写法": "视频数（系统字段：videoCount）",
+      "依据": "daniel_sov.py cmd_sov_overview；mod_mentions.py _TOP_CHANNEL_FIELDS"
+    },
+    {
+      "中文名": "份额",
+      "英文名": "share",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "份额（系统字段：share）",
+      "依据": "daniel_sov.py brand_share/cmd_sov_overview"
+    },
+    {
+      "中文名": "关键词",
+      "英文名": "keyword",
+      "同义字段": ["keywords"],
+      "口径": ["seo_sov", "action_center"],
+      "系统是否提供": true,
+      "引用写法": "关键词（系统字段：keyword）",
+      "依据": "daniel_sov.py getHeatmap/getKeywordDetail；daniel_intel.py keywords.listKeywords"
+    },
+    {
+      "中文名": "排名",
+      "英文名": "rank",
+      "同义字段": ["bestRank"],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "排名（系统字段：rank）",
+      "依据": "daniel_sov.py cmd_seo_keyword/cmd_seo_heatmap"
+    },
+    {
+      "中文名": "最佳排名",
+      "英文名": "bestRank",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "最佳排名（系统字段：bestRank）",
+      "依据": "daniel_sov.py cmd_seo_heatmap"
+    },
+    {
+      "中文名": "搜索量",
+      "英文名": "searchVolume",
+      "同义字段": ["search_volume"],
+      "口径": ["seo_sov"],
+      "系统是否提供": false,
+      "引用写法": "（系统未提供该字段：searchVolume）",
+      "依据": "seoSov 四条读路由与 CLI 全部源码中均无该字段"
+    },
+    {
+      "中文名": "周次",
+      "英文名": "weekOf",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "周次（系统字段：weekOf）",
+      "依据": "daniel_sov.py cmd_seo_weeks/getHeatmap"
+    },
+    {
+      "中文名": "关键词总数",
+      "英文名": "totalKeywords",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "关键词总数（系统字段：totalKeywords）",
+      "依据": "daniel_sov.py cmd_seo_weeks"
+    },
+    {
+      "中文名": "有覆盖的关键词数",
+      "英文名": "keywordsWithPresence",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "有覆盖的关键词数（系统字段：keywordsWithPresence）",
+      "依据": "daniel_sov.py cmd_seo_weeks"
+    },
+    {
+      "中文名": "品牌归属",
+      "英文名": "brandAttribution",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "品牌归属（系统字段：brandAttribution）",
+      "依据": "daniel_sov.py cmd_seo_keyword"
+    },
+    {
+      "中文名": "新进",
+      "英文名": "isNew",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "新进条数（系统字段：isNew）",
+      "依据": "daniel_sov.py cmd_seo_keyword"
+    },
+    {
+      "中文名": "掉出",
+      "英文名": "disappeared",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "掉出条数（系统字段：disappeared）",
+      "依据": "daniel_sov.py cmd_seo_keyword"
+    },
+    {
+      "中文名": "视频标题",
+      "英文名": "videoTitle",
+      "同义字段": [],
+      "口径": ["seo_sov", "exposure_sov", "brand_mentions"],
+      "系统是否提供": true,
+      "引用写法": "视频标题（系统字段：videoTitle）",
+      "依据": "daniel_sov.py cmd_seo_keyword/cmd_brand_videos；mod_mentions.py _EXPORT_FIELDS"
+    },
+    {
+      "中文名": "视频编号",
+      "英文名": "videoId",
+      "同义字段": [],
+      "口径": ["seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "视频编号（系统字段：videoId）",
+      "依据": "04-sov.md §3.2 getHeatmap/getKeywordDetail（实测返回）"
+    },
+    {
+      "中文名": "频道名",
+      "英文名": "channelTitle",
+      "同义字段": ["channelName"],
+      "口径": ["seo_sov", "brand_mentions"],
+      "系统是否提供": true,
+      "引用写法": "频道名（系统字段：channelTitle）",
+      "依据": "04-sov.md §3.2 getKeywordDetail（实测返回）"
+    },
+    {
+      "中文名": "发布时间",
+      "英文名": "publishedAt",
+      "同义字段": [],
+      "口径": ["seo_sov", "exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "发布时间（系统字段：publishedAt）",
+      "依据": "daniel_sov.py cmd_brand_videos/cmd_seo_keyword"
+    },
+    {
+      "中文名": "是否付费",
+      "英文名": "isPaid",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "是否付费（系统字段：isPaid）",
+      "依据": "daniel_sov.py cmd_brand_videos"
+    },
+    {
+      "中文名": "独占视频数",
+      "英文名": "exclusiveCount",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "独占视频数（系统字段：exclusiveCount）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "付费占比",
+      "英文名": "paidPercent",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "付费占比（系统字段：paidPercent）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "观测视频数",
+      "英文名": "observedVideoCount",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "观测视频数（系统字段：observedVideoCount）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "观测总播放",
+      "英文名": "observedTotalViews",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "观测总播放（系统字段：observedTotalViews）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "归属播放",
+      "英文名": "attributedTotalViews",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "归属播放（系统字段：attributedTotalViews）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "数据截至",
+      "英文名": "lastUpdated",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "数据截至（系统字段：lastUpdated）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "新兴内容",
+      "英文名": "emergingContent",
+      "同义字段": [],
+      "口径": ["exposure_sov"],
+      "系统是否提供": true,
+      "引用写法": "新兴内容（系统字段：emergingContent）",
+      "依据": "daniel_sov.py cmd_exposure_summary"
+    },
+    {
+      "中文名": "动作编号",
+      "英文名": "id",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "动作编号（系统字段：id）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.id"
+    },
+    {
+      "中文名": "动作类型",
+      "英文名": "actionType",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "动作类型（系统字段：actionType）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.actionType"
+    },
+    {
+      "中文名": "标题",
+      "英文名": "title",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "标题（系统字段：title）",
+      "依据": "daniel_intel.py topics.list note；03-intel-core.md actions.list"
+    },
+    {
+      "中文名": "依据说明",
+      "英文名": "rationale",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "依据说明（系统字段：rationale）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.rationale"
+    },
+    {
+      "中文名": "建议做法",
+      "英文名": "guidance",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "建议做法（系统字段：guidance）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.guidance"
+    },
+    {
+      "中文名": "证据",
+      "英文名": "evidence",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "证据（系统字段：evidence）",
+      "依据": "daniel_intel.py topics.list note；03-intel-core.md actions.list"
+    },
+    {
+      "中文名": "状态",
+      "英文名": "status",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "状态（系统字段：status）",
+      "依据": "daniel_intel.py actions.setStatus 取值域"
+    },
+    {
+      "中文名": "优先级分",
+      "英文名": "priorityScore",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "优先级分（系统字段：priorityScore）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.priorityScore"
+    },
+    {
+      "中文名": "置信度",
+      "英文名": "confidence",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "置信度（系统字段：confidence）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.confidence"
+    },
+    {
+      "中文名": "可行性",
+      "英文名": "feasibility",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "可行性（系统字段：feasibility）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.feasibility"
+    },
+    {
+      "中文名": "影响",
+      "英文名": "impact",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "影响（系统字段：impact）",
+      "依据": "03-intel-core.md §3 actionCenter.actions.list：action.impact"
+    },
+    {
+      "中文名": "创建时间",
+      "英文名": "createdAt",
+      "同义字段": [],
+      "口径": ["action_center", "seo_sov"],
+      "系统是否提供": true,
+      "引用写法": "创建时间（系统字段：createdAt）",
+      "依据": "daniel_sov.py cmd_seo_weeks；03-intel-core.md actions.list"
+    },
+    {
+      "中文名": "关键词来源",
+      "英文名": "source",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "关键词来源（系统字段：source）",
+      "依据": "03-intel-core.md §3 actionCenter.keywords.listKeywords"
+    },
+    {
+      "中文名": "启用关键词数",
+      "英文名": "activeCount",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "启用关键词数（系统字段：activeCount）",
+      "依据": "daniel_intel.py keywords.listKeywords note"
+    },
+    {
+      "中文名": "关键词上限",
+      "英文名": "limit",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "关键词上限（系统字段：limit）",
+      "依据": "daniel_intel.py keywords.listKeywords note"
+    },
+    {
+      "中文名": "关键词余量",
+      "英文名": "remaining",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "关键词余量（系统字段：remaining）",
+      "依据": "daniel_intel.py keywords.listKeywords note"
+    },
+    {
+      "中文名": "选题编号",
+      "英文名": "id",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "选题编号（系统字段：id）",
+      "依据": "daniel_intel.py topics.list note"
+    },
+    {
+      "中文名": "选题键",
+      "英文名": "topicKey",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "选题键（系统字段：topicKey）",
+      "依据": "daniel_intel.py topics.list note"
+    },
+    {
+      "中文名": "主要关键词",
+      "英文名": "primaryKeyword",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "主要关键词（系统字段：primaryKeyword）",
+      "依据": "daniel_intel.py topics.list note"
+    },
+    {
+      "中文名": "支撑词",
+      "英文名": "keywords",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "支撑词（系统字段：keywords）",
+      "依据": "daniel_intel.py topics.list note"
+    },
+    {
+      "中文名": "选题摘要",
+      "英文名": "summary",
+      "同义字段": [],
+      "口径": ["action_center"],
+      "系统是否提供": true,
+      "引用写法": "选题摘要（系统字段：summary）",
+      "依据": "daniel_intel.py topics.list note"
+    },
+    {
+      "中文名": "情感",
+      "英文名": "sentiment",
+      "同义字段": ["sentimentScore", "emotion"],
+      "口径": [],
+      "系统是否提供": false,
+      "引用写法": "（系统未提供该字段：sentiment）",
+      "依据": "daniel_sov.py／daniel_intel.py／mod_mentions.py 全部源码中均无 sentiment 字段"
+    },
+    {
+      "中文名": "月度趋势",
+      "英文名": "monthlyTrend",
+      "同义字段": [],
+      "口径": ["brand_mentions"],
+      "系统是否提供": true,
+      "引用写法": "月度趋势（系统字段：monthlyTrend）",
+      "依据": "mod_mentions.py _CHART_BLOCKS 第五块"
+    }
+  ],
+  "缺失": {
+    "seo_sov": [
+      {
+        "项": "搜索量",
+        "系统字段": "searchVolume",
+        "说明": "系统只给检索排名与视频播放量，没有搜索量；按搜索量做权重会算不出来。",
+        "查过": ["seoSov.listWeeks", "seoSov.getHeatmap", "seoSov.getKeywordDetail", "seoSov.getConfigurationStatus"],
+        "依据": "04-sov.md §3.2 返回要点；daniel_sov.py 全文无 searchVolume"
+      },
+      {
+        "项": "情感",
+        "系统字段": "sentiment",
+        "说明": "SEO 读链没有任何情感字段；排名与情感不可互相替代。",
+        "查过": ["seoSov.listWeeks", "seoSov.getHeatmap", "seoSov.getKeywordDetail"],
+        "依据": "daniel_sov.py／mod_mentions.py 全文无 sentiment"
+      },
+      {
+        "项": "播放份额",
+        "系统字段": "share",
+        "说明": "份额是曝光口径的数字；SEO 只给排名，不能把排名换算成份额。",
+        "查过": ["seoSov.getHeatmap", "seoSov.getKeywordDetail"],
+        "依据": "seoSov 四条读路由的返回里没有 share"
+      },
+      {
+        "项": "月度趋势",
+        "系统字段": "monthlyTrend",
+        "说明": "SEO 只有按周的周快照（weekOf）；要月度趋势得自己按周聚合，且本工具不做聚合。",
+        "查过": ["seoSov.listWeeks"],
+        "依据": "listWeeks 只返回 weekOf；无 month/monthlyTrend"
+      },
+      {
+        "项": "完整视频明细",
+        "系统字段": "exposureSov.getBrandVideos",
+        "说明": "SEO 口径只在关键词明细里带命中视频（每关键词最多 50 行），不是品牌全量视频明细。",
+        "查过": ["seoSov.getKeywordDetail", "exposureSov.getBrandVideos"],
+        "依据": "getKeywordDetail 按关键词返回；getBrandVideos 属曝光口径，本口径不取"
+      }
+    ],
+    "exposure_sov": [
+      {
+        "项": "关键词排名",
+        "系统字段": "rank",
+        "说明": "曝光口径不返回关键词与排名；别拿播放份额回答「关键词排第几」。",
+        "查过": ["dashboard.getSovOverview", "exposureSov.getSummary", "exposureSov.getBrandVideos"],
+        "依据": "exposure 三条读路由返回里没有 rank/bestRank/keyword"
+      },
+      {
+        "项": "搜索量",
+        "系统字段": "searchVolume",
+        "说明": "系统没有搜索量字段。",
+        "查过": ["dashboard.getSovOverview", "exposureSov.getSummary"],
+        "依据": "daniel_sov.py 全文无 searchVolume"
+      },
+      {
+        "项": "情感",
+        "系统字段": "sentiment",
+        "说明": "份额读链没有情感字段；SOV 口径要求份额与情感同读，缺情感时不要下「赢了」的判断。",
+        "查过": ["exposureSov.getSummary", "exposureSov.getBrandVideos"],
+        "依据": "daniel_sov.py／mod_mentions.py 全文无 sentiment"
+      },
+      {
+        "项": "月度趋势",
+        "系统字段": "monthlyTrend",
+        "说明": "曝光按统计窗口（days）汇总，没有月度序列；跨月对比要各跑一次窗口，不能当趋势。",
+        "查过": ["exposureSov.getSummary", "dashboard.getSovOverview"],
+        "依据": "两条路由的入参只有 days，返回无 month"
+      },
+      {
+        "项": "关键词明细",
+        "系统字段": "keyword",
+        "说明": "曝光口径不返回关键词维度。",
+        "查过": ["exposureSov.getSummary"],
+        "依据": "getSummary 返回只有 brands/observed*/emergingContent"
+      }
+    ],
+    "action_center": [
+      {
+        "项": "情感",
+        "系统字段": "sentiment",
+        "说明": "行动中心没有情感字段；动作的优先级分不是情感。",
+        "查过": ["actionCenter.actions.list", "actionCenter.topics.list"],
+        "依据": "daniel_intel.py 全文无 sentiment"
+      },
+      {
+        "项": "播放量",
+        "系统字段": "viewCount",
+        "说明": "行动中心不返回播放量；要看播放量切到曝光口径。",
+        "查过": ["actionCenter.actions.list", "actionCenter.keywords.listKeywords"],
+        "依据": "daniel_intel.py 全文无 viewCount"
+      },
+      {
+        "项": "视频数",
+        "系统字段": "videoCount",
+        "说明": "行动中心不返回视频数。",
+        "查过": ["actionCenter.actions.list"],
+        "依据": "daniel_intel.py 全文无 videoCount"
+      },
+      {
+        "项": "份额",
+        "系统字段": "share",
+        "说明": "行动中心不返回份额；要看份额切到曝光口径。",
+        "查过": ["actionCenter.actions.list"],
+        "依据": "actionCenter 路由里只有 getSharedCore（共享核心），没有 share 份额字段"
+      },
+      {
+        "项": "关键词排名",
+        "系统字段": "rank",
+        "说明": "行动中心的关键词只带来源与启用状态，没有排名。",
+        "查过": ["actionCenter.keywords.listKeywords"],
+        "依据": "daniel_intel.py keywords.listKeywords note：{keywords[],activeCount,limit,remaining}"
+      },
+      {
+        "项": "搜索量",
+        "系统字段": "searchVolume",
+        "说明": "系统没有搜索量字段。",
+        "查过": ["actionCenter.keywords.listKeywords"],
+        "依据": "daniel_intel.py 全文无 searchVolume"
+      },
+      {
+        "项": "月度趋势",
+        "系统字段": "monthlyTrend",
+        "说明": "行动中心没有时间序列；动作有 createdAt，但不是趋势。",
+        "查过": ["actionCenter.actions.list", "actionCenter.actions.observationTimeline"],
+        "依据": "daniel_intel.py 全文无 monthlyTrend/month"
+      },
+      {
+        "项": "审核单明细字段",
+        "系统字段": "reviews[]",
+        "说明": "审核单列表实测返回 0 条，除「是一个数组」外没有实测到行内字段名；不猜字段名。",
+        "查过": ["actionCenter.reviews.list", "actionCenter.reviews.getById"],
+        "依据": "03-intel-core.md §2.5／§3：reviews.list 返回 0 条，getById 无对象可读"
+      }
+    ],
+    "brand_mentions": [
+      {
+        "项": "搜索排名",
+        "系统字段": "rank",
+        "说明": "提及数据不返回检索排名。",
+        "查过": ["brandMentions.getChartData", "brandMentions.getResults"],
+        "依据": "mod_mentions.py 字段映射无 rank"
+      },
+      {
+        "项": "搜索量",
+        "系统字段": "searchVolume",
+        "说明": "系统没有搜索量字段。",
+        "查过": ["brandMentions.getChartData"],
+        "依据": "mod_mentions.py 全文无 searchVolume"
+      },
+      {
+        "项": "播放份额",
+        "系统字段": "share",
+        "说明": "提及口径给的是提及份额（需按语料自算），不是播放份额。",
+        "查过": ["brandMentions.getChartData", "brandMentions.exportMentions"],
+        "依据": "mod_mentions.py 字段映射无 share"
+      },
+      {
+        "项": "情感",
+        "系统字段": "sentiment",
+        "说明": "提及与导出都没有情感字段。",
+        "查过": ["brandMentions.exportMentions", "brandMentions.getChartData"],
+        "依据": "mod_mentions.py 全文无 sentiment"
+      }
+    ],
+    "sov_mentions": [
+      {
+        "项": "现成份额接口",
+        "系统字段": "share",
+        "说明": "系统没有「提及份额」的现成接口；必须按语料 §7 先声明竞争集/关键词/时间窗再自算。",
+        "查过": ["brandMentions.*"],
+        "依据": "71-sov.md §7：SOV = 品牌提及 ÷（自身+竞争集）提及 × 100"
+      }
+    ]
+  }
+}

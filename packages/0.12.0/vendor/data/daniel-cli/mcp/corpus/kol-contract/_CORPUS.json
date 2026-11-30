@@ -1,0 +1,15 @@
+{
+ "skill": "kol-contract",
+ "corpus_version": "0.9.207",
+ "source": "docs/marketing/skills/kol-intelligence.md",
+ "source_sha256": "f324d21ee3655f9c476d573b8fe9385964d107672f8454d212598141e3bdd005",
+ "source_lines": 7524,
+ "slices": [
+  {
+   "file": "references/50-contract.md",
+   "start": 4342,
+   "end": 5007,
+   "title": "§14 合同出具（母版保真）"
+  }
+ ]
+}
